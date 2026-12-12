@@ -8,16 +8,20 @@ Official builds: https://github.com/larpcity/larp/releases
 
 ## Install (AmericasLauncher)
 
-1. From the [latest release](../../releases/latest), download `larp-community-2952e93c-windows-nvidia.zip`.
-2. Extract the whole zip (right-click > Extract All).
-3. Double-click `INSTALL.cmd` in the extracted folder. It puts this build into the launcher's
-   **Larpcity (Community)** folder (`%LOCALAPPDATA%\CNF-Larp-Community`, or the folder set in the launcher), backs up
-   the files it replaces to `_backup\<date>` there, keeps your saves, settings and shader cache, takes the game folder
-   from the launcher's settings, and sets the NVIDIA shader heap (one Administrator prompt). Without a Larpcity
-   (Community) install it installs it fresh.
+1. Click the [latest release](../../releases/latest) and download `larp-community-2952e93c-windows-nvidia.zip`.
+2. Right-click the zip > **Extract All...** > **Extract**.
+3. Open `READ ME FIRST.txt` in the new folder and follow it. In short: double-click `INSTALL.cmd`, do what the black
+   window says (close the launcher, click **Yes** on the Windows box), and wait for the green
+   **DONE! YOUR GAME IS READY.**
 4. In AmericasLauncher: **Launch > CNF > Larpcity (Community)**, pick **Series X** or **Series S** (12 GB cards or
-   less), then **Play**.
-5. The first start builds the shader cache: 30-60 minutes on the landing screen. Let it finish once.
+   less), then **Play**. The first start loads for 30-60 minutes (shader cache); let it finish once.
+
+`INSTALL.cmd` checks every file of the download against `Larp\MANIFEST.sha256` (SHA-256) before it installs, puts the
+build into the launcher's **Larpcity (Community)** folder (`%LOCALAPPDATA%\CNF-Larp-Community`, or the folder set in
+the launcher; old files backed up to `_backup\<date>`; saves, settings and shader cache kept), takes the game folder
+from the launcher's settings, sets the NVIDIA shader heap, selects Larpcity (Community) in the launcher, and then
+checks every installed file again. `VERIFY.cmd` repeats that last check at any time (changes nothing): **YES** = this
+exact build is installed where the launcher looks.
 
 Don't press Install / Update on the launcher's Larpcity (Community) page afterwards: that downloads the official build
 over this one (run `INSTALL.cmd` again to come back).
