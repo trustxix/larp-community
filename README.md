@@ -8,7 +8,7 @@ Official builds: https://github.com/larpcity/larp/releases
 
 ## Install (AmericasLauncher)
 
-1. Click the [latest release](../../releases/latest) and download `larp-community-2952e93c-windows-nvidia.zip`.
+1. Click the [latest release](../../releases/latest) and download `larp-community-1c30ab3d-windows-nvidia.zip`.
 2. Right-click the zip > **Extract All...** > **Extract**.
 3. Open `READ ME FIRST.txt` in the new folder and follow it. In short: double-click `INSTALL.cmd`, do what the black
    window says (close the launcher, click **Yes** on the Windows box), and wait for the green
@@ -40,6 +40,10 @@ LarpCity v1.3.1-rc.2 (`release/v1.3.1` @ `3c47b30b`) plus:
 - The VODKA optimizations merge: larpcity performance PRs, CPU work, shader translator passes and their fixes
   (passes that broke ped clothing in testing stay off by default)
 - Keyboard/mouse controls and F10 settings additions
+- Frame generation past 2x: MFG Unlocker on by default (built-in unlocker on RTX 40 for 3x-6x; RTX 50 native);
+  for RTX 20/30, AmericasLauncher's MFG Unlocker install (`mods\`) is loaded before the device with the NVIDIA
+  Streamline 2.14.16 DLLs shipped in `bin\streamline`. In game: F10 > Upscaling: DLSS; F10 > Frames: Frame
+  generator DLSS, Frame generation 3x
 - A fix for the D3D12 memory allocator shim (texture heaps could grow past the VRAM budget)
 
 The exe is built for any x86-64 CPU (no CPU-specific code generation; AVX2/AVX-512 paths are chosen at run time).
