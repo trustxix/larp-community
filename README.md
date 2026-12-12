@@ -6,16 +6,24 @@ Official builds: https://github.com/larpcity/larp/releases
 
 **No game files are included.** You need your own copy of the game (the folder with `game_scarlett_master.exe`).
 
-## Download and install
+## Install (AmericasLauncher)
 
-1. From the [latest release](../../releases/latest), download `larp-community-956227aa-windows-nvidia-FULL.zip`.
-2. Extract the whole zip (right-click > Extract All). You get a `Larp` folder.
-3. Double-click `INSTALL.cmd` in the `Larp` folder. It checks your PC, asks for your game folder, sets the NVIDIA
-   shader heap (one Administrator prompt), and makes a desktop shortcut.
-4. The first start builds the shader cache: 30-60 minutes on the landing screen. Let it finish once.
+1. From the [latest release](../../releases/latest), download `larp-community-2952e93c-windows-nvidia.zip`.
+2. Extract the whole zip (right-click > Extract All).
+3. Double-click `INSTALL.cmd` in the extracted folder. It puts this build into the launcher's
+   **Larpcity (Community)** folder (`%LOCALAPPDATA%\CNF-Larp-Community`, or the folder set in the launcher), backs up
+   the files it replaces to `_backup\<date>` there, keeps your saves, settings and shader cache, takes the game folder
+   from the launcher's settings, and sets the NVIDIA shader heap (one Administrator prompt). Without a Larpcity
+   (Community) install it installs it fresh.
+4. In AmericasLauncher: **Launch > CNF > Larpcity (Community)**, pick **Series X** or **Series S** (12 GB cards or
+   less), then **Play**.
+5. The first start builds the shader cache: 30-60 minutes on the landing screen. Let it finish once.
+
+Don't press Install / Update on the launcher's Larpcity (Community) page afterwards: that downloads the official build
+over this one (run `INSTALL.cmd` again to come back).
 
 Needs: Windows 10/11 64-bit, an NVIDIA RTX card, a current driver, 32 GB RAM advised (the game commits about
-27-34 GB of RAM + page file). `Larp\README.txt` has the details and the manual steps.
+27-34 GB of RAM + page file). `Larp\README.txt` in the zip has the details and the steps without the launcher.
 
 ## What is in it
 
@@ -25,6 +33,8 @@ LarpCity v1.3.1-rc.2 (`release/v1.3.1` @ `3c47b30b`) plus:
 - 67 approved community fix PRs
 - LarpCeption ports: CPU rework / lighting split, denormal flush, async Opus audio (libopus 1.5.2), NoxVI texture
   heap; recompilation, heap-ahead and in-place are included but **off** by default in the launcher
+- The VODKA optimizations merge: larpcity performance PRs, CPU work, shader translator passes and their fixes
+  (passes that broke ped clothing in testing stay off by default)
 - Keyboard/mouse controls and F10 settings additions
 - A fix for the D3D12 memory allocator shim (texture heaps could grow past the VRAM budget)
 
