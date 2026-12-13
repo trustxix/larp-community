@@ -1,6 +1,6 @@
 # LarpCity community build (unofficial)
 
-An unofficial Windows / NVIDIA build of [LarpCity](https://github.com/larpcity/larp) v1.3.1-rc.2 with community
+An unofficial Windows / NVIDIA build of [LarpCity](https://github.com/larpcity/larp) v1.3.1 with community
 fixes and optimizations merged. It is **not** a LarpCity release: don't report its problems to the LarpCity project.
 Official builds: https://github.com/larpcity/larp/releases
 
@@ -8,7 +8,7 @@ Official builds: https://github.com/larpcity/larp/releases
 
 ## Install (AmericasLauncher)
 
-1. Click the [latest release](../../releases/latest) and download `larp-community-1c30ab3d-windows-nvidia.zip`.
+1. Click the [latest release](../../releases/latest) and download `larp-community-e717334a-windows-nvidia.zip`.
 2. Right-click the zip > **Extract All...** > **Extract**.
 3. Open `READ ME FIRST.txt` in the new folder and follow it. In short: double-click `INSTALL.cmd`, do what the black
    window says (close the launcher, click **Yes** on the Windows box), and wait for the green
@@ -31,7 +31,7 @@ Needs: Windows 10/11 64-bit, an NVIDIA RTX card, a current driver, 32 GB RAM adv
 
 ## What is in it
 
-LarpCity v1.3.1-rc.2 (`release/v1.3.1` @ `3c47b30b`) plus:
+LarpCity main (`6bf24d1f`, which holds everything in the official v1.3.1 release) plus:
 
 - PR #4059 (SSR pre-passes on wave32) and PR #3096 (RT local shadow atlas): fix the blocky shadow/reflection squares
 - 67 approved community fix PRs
@@ -39,6 +39,8 @@ LarpCity v1.3.1-rc.2 (`release/v1.3.1` @ `3c47b30b`) plus:
   heap; recompilation, heap-ahead and in-place are included but **off** by default in the launcher
 - The VODKA optimizations merge: larpcity performance PRs, CPU work, shader translator passes and their fixes
   (passes that broke ped clothing in testing stay off by default)
+- The VODKA v0.6.2 port: larpcity PRs #5693 (tiled alias pool copies), #5479 (GPU detiling of large BC mips), #4910,
+  #5400, #5691 (texture heap compaction) and #5692 (geometry chunk heaps)
 - Keyboard/mouse controls and F10 settings additions
 - Frame generation past 2x: MFG Unlocker on by default (built-in unlocker on RTX 40 for 3x-6x; RTX 50 native);
   for RTX 20/30, AmericasLauncher's MFG Unlocker install (`mods\`) is loaded before the device with the NVIDIA
