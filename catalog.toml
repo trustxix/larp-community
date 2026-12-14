@@ -11,8 +11,8 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 1
-revision = 11
-manager_version = "0.7.2"
+revision = 12
+manager_version = "0.7.3"
 
 [runner]
 repo = "trustxix/larp-community"
@@ -379,8 +379,13 @@ category = "Loader"
 modules = ["ViceHook.dll"]
 detect = ["mods/ViceHook.dll"]
 files = [{ from = "bin/ViceHook.dll", to = "mods/ViceHook.dll" }]
+# Plugin reload is off unless the user sets a key: one press unloads every plugin and loads it again, and a plugin
+# that leaves a thread running crashes the game then (2026-12-14: Real Brands, crash dump at
+# <Unloaded_RealBrands_BySFXenzo.asi>+0x3a5c after an accidental Insert). ViceHook's README: "Pick keys you never
+# type ... each press of the reload key reloads every plugin"; `none` = no key. This manager never changes mods
+# while the game runs, so nothing needs a reload.
 keys = [
-    { action = "Reload plugins", default = "Insert", config = { file = "mods/ViceHook.ini", section = "keys", key = "reload_key" } },
+    { action = "Reload plugins", default = "Insert", install = "none", config = { file = "mods/ViceHook.ini", section = "keys", key = "reload_key" } },
     { action = "Native console", default = "`", config = { file = "mods/ViceHook.ini", section = "keys", key = "console_key" } },
 ]
 
@@ -619,5 +624,8 @@ asset = "RealBrands_BySFXenzo_*.zip"
 category = "Interface"
 detect = ["mods/RealBrands_BySFXenzo.asi"]
 files = [{ from = "mods/RealBrands_BySFXenzo.asi", to = "mods/RealBrands_BySFXenzo.asi" }]
-notes = ["From your local mods folder. Names change about a minute after the game starts; settings in mods\\RealBrands_BySFXenzo.ini (made on first start)."]
+notes = [
+    "From your local mods folder. Names change about a minute after the game starts; settings in mods\\RealBrands_BySFXenzo.ini (made on first start).",
+    "Reloading plugins while the game runs (ViceHook's reload key, HotReload) closes the game: Real Brands leaves its own thread running when it is unloaded. ViceHook's reload key is off in this install for that reason.",
+]
 keys = [{ action = "Run the name replacement again", default = "End" }]
