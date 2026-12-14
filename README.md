@@ -14,10 +14,13 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
 3. It finds the game (`game_scarlett_master.exe`), AmericasLauncher and any install already there by itself. Tick the
    mods you want, then press **Apply**. It downloads this build and the mods, checks every file (SHA-256), and says
    **Done. Everything is installed and checked.**
-4. Press **Play** (Series X, or Series S for cards with 12 GB or less). Or keep using AmericasLauncher as before:
-   **Larpcity (Community)** > Series X > **Play** starts this build, and the launcher shows it as installed and up to
-   date (close the launcher before you press Apply, so the manager can tell it). The first start builds the shader
-   cache (30-60 minutes); let it finish once.
+4. Press **Play** (Series X, or Series S for cards with 12 GB or less). Or use AmericasLauncher: Apply puts
+   **trustxix-custom** on its Launch page (close the launcher before you press Apply); pick it there, choose Series X
+   or Series S and press **Launch Game**. The first start builds the shader cache (30-60 minutes); let it finish once.
+
+The build has its own folder (`%LOCALAPPDATA%\trustxix-custom\build`); AmericasLauncher's Larpcity (Community)
+entry stays the official LarpCity build. If an older version of the manager put this build in that entry's folder,
+the manager offers to move it out (saves, settings and shader cache move with it).
 
 Open the manager again at any time to turn mods on or off or to update; with **Update automatically** on, it installs
 new versions of the build and your mods when it opens. A copy of it is in every install folder.
@@ -50,9 +53,6 @@ one-click fix, but never stops an install.
 Each mod comes from its author's own release (checked against their checksum list where they publish one). Every mod
 above except Menyoo and the radio is also inside the exe for when the author's site is down; Menyoo and the radio are
 always downloaded from their authors (their licences don't allow copies). Report a mod's own problems to its author.
-
-Don't press Install / Update on AmericasLauncher's Larpcity (Community) page afterwards: that downloads the official
-build over this one (open the manager and press Apply to come back).
 
 Needs: Windows 10/11 64-bit, an NVIDIA RTX card, a current driver, 32 GB RAM advised (the game commits about
 27-34 GB of RAM + page file). `Larp\README.txt` in the full zip has the details and the steps without the manager.
