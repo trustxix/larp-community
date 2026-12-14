@@ -14,8 +14,10 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
 3. It finds the game (`game_scarlett_master.exe`), AmericasLauncher and any install already there by itself. Tick the
    mods you want, then press **Apply**. It downloads this build and the mods, checks every file (SHA-256), and says
    **Done. Everything is installed and checked.**
-4. Start the game with AmericasLauncher (**Launch > CNF > Larpcity (Community) > Play**) or `series-x.cmd` in the
-   install folder. The first start builds the shader cache (30-60 minutes); let it finish once.
+4. Press **Play** (Series X, or Series S for cards with 12 GB or less). Or keep using AmericasLauncher as before:
+   **Larpcity (Community)** > Series X > **Play** starts this build, and the launcher shows it as installed and up to
+   date (close the launcher before you press Apply, so the manager can tell it). The first start builds the shader
+   cache (30-60 minutes); let it finish once.
 
 Open the manager again at any time to turn mods on or off or to update; with **Update automatically** on, it installs
 new versions of the build and your mods when it opens. A copy of it is in every install folder.
