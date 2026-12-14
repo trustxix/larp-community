@@ -1,4 +1,4 @@
-# LARP Community Manager catalog.
+# trustxix-custom (the manager) catalog.
 #
 # One [[mod]] entry per mod. The manager reads this file from the release repository on every start (when its
 # revision is higher than the one built into the exe), so adding a mod = adding an entry here and raising
@@ -11,14 +11,14 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 1
-revision = 3
-manager_version = "0.3.0"
+revision = 4
+manager_version = "0.4.0"
 
 [runner]
 repo = "trustxix/larp-community"
 asset = "*-windows-nvidia*.zip"
 sums = "SHA256SUMS.txt"
-manager_asset = "LarpCommunityManager.exe"
+manager_asset = "trustxix-custom.exe"
 catalog_url = "https://raw.githubusercontent.com/trustxix/larp-community/main/catalog.toml"
 tested_game_sha256 = "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993"
 tested_game_size = 120181760

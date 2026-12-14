@@ -8,7 +8,7 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
 
 ## Install (one file)
 
-1. Open the [latest release](../../releases/latest) and download **`LarpCommunityManager.exe`**.
+1. Open the [latest release](../../releases/latest) and download **`trustxix-custom.exe`**.
 2. Put it anywhere (Desktop is fine) and double-click it. Windows may say "Windows protected your PC": click
    **More info** > **Run anyway** (the exe is not code-signed).
 3. It finds the game (`game_scarlett_master.exe`), AmericasLauncher and any install already there by itself. Tick the
@@ -83,7 +83,7 @@ LarpCity main (`462460c0`, which holds everything in the official v1.3.1 release
 - F10: classic menu by default, key picker fix for media keys, right mouse button in vehicles fixed
 - Mouse pointer on the game's own menus, phone, laptop and keypads (from the Ferreira fork, GPL-3.0): **off** by
   default (`LARP_MENU_MAPPINGS=1` + `LARP_MENU_CURSOR=1`), still being finished
-- `LarpCommunityManager.exe`: installer, updater and mod manager (replaces INSTALL.cmd / VERIFY.cmd)
+- `trustxix-custom.exe`: installer, updater and mod manager (replaces INSTALL.cmd / VERIFY.cmd)
 
 The exe is built for any x86-64 CPU (no CPU-specific code generation; AVX2/AVX-512 paths are chosen at run time).
 
