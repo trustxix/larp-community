@@ -22,6 +22,9 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
 memory budgets, HDR10, the NVIDIA shader heap, the F10 menu, controls and key bindings. Most also change in the game
 with F10.
 
+**Keys** (beside Game settings) lists every key of the game build and of the mods you have installed, as they are
+set right now.
+
 The build has its own folder (`%LOCALAPPDATA%\trustxix-custom\build`); AmericasLauncher's Larpcity (Community)
 entry stays the official LarpCity build. If an older version of the manager put this build in that entry's folder,
 the manager offers to move it out (saves, settings and shader cache move with it).
