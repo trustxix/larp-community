@@ -18,6 +18,10 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
    **trustxix-custom** on its Launch page (close the launcher before you press Apply); pick it there, choose Series X
    or Series S and press **Launch Game**. The first start builds the shader cache (30-60 minutes); let it finish once.
 
+**Game settings** (beside Play) has the same settings as AmericasLauncher's Larpcity page: picture, upscaling, frames,
+memory budgets, HDR10, the NVIDIA shader heap, the F10 menu, controls and key bindings. Most also change in the game
+with F10.
+
 The build has its own folder (`%LOCALAPPDATA%\trustxix-custom\build`); AmericasLauncher's Larpcity (Community)
 entry stays the official LarpCity build. If an older version of the manager put this build in that entry's folder,
 the manager offers to move it out (saves, settings and shader cache move with it).
