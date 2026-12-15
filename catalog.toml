@@ -11,8 +11,8 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 1
-revision = 14
-manager_version = "0.7.5"
+revision = 15
+manager_version = "0.7.6"
 
 [runner]
 repo = "trustxix/larp-community"
