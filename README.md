@@ -22,8 +22,11 @@ LarpCity project. Official builds: https://github.com/larpcity/larp/releases
 memory budgets, HDR10, the NVIDIA shader heap, the F10 menu, controls and key bindings. Most also change in the game
 with F10.
 
-**Keys** (beside Game settings) lists every key of the game build and of the mods you have installed, as they are
-set right now.
+**Keybinds** (beside Game settings) shows every key of the game, the game build and the mods you have installed,
+and changes them: type a key or press **Record** and then the key, then **Save**. Game keys follow the Classic /
+Modern / Custom profile like AmericasLauncher's Controls tab; each mod's key is written the way that mod reads it.
+While you play, game keys saved there apply at once (build 1.3.1.13 on) and the key prompts follow;
+a mod that reads its keys only at start says so (change those in the mod's own in-game menu).
 
 The build has its own folder (`%LOCALAPPDATA%\trustxix-custom\build`); AmericasLauncher's Larpcity (Community)
 entry stays the official LarpCity build. If an older version of the manager put this build in that entry's folder,
