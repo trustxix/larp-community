@@ -11,8 +11,8 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 1
-revision = 19
-manager_version = "0.7.8"
+revision = 20
+manager_version = "0.7.9"
 
 [runner]
 repo = "trustxix/larp-community"
@@ -582,9 +582,10 @@ asset = "x3GPS-v*.zip"
 redistributable = true
 category = "Gameplay"
 detect = ["mods/x3GPS.dll"]
+# Since v0.2.0 the zip is x3GPS.dll and LICENSE.txt only; the mod writes x3gps.ini itself when a setting first
+# changes (and the Keybinds page writes it when the menu key is set). A player's existing x3gps.ini stays.
 files = [
     { from = "x3GPS.dll", to = "mods/x3GPS.dll" },
-    { from = "x3gps.ini", to = "mods/x3gps.ini" },
 ]
 user_files = ["mods/x3gps.ini"]
 keys = [{ action = "Open menu", default = "Home", config = { file = "mods/x3gps.ini", section = "x3gps", key = "open_key", format = "vk" } }]
