@@ -11,8 +11,10 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 1
-revision = 20
-manager_version = "0.7.9"
+revision = 21
+manager_version = "0.8.0"
+# Experimental channel (prereleases): managers with "Experimental updates" on take this one when it is newer.
+manager_version_experimental = "0.8.0"
 
 [runner]
 repo = "trustxix/larp-community"

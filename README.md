@@ -35,6 +35,9 @@ the manager offers to move it out (saves, settings and shader cache move with it
 Open the manager again at any time to turn mods on or off or to update; with **Update automatically** on, it installs
 new versions of the build and your mods when it opens. A copy of it is in every install folder.
 
+**Experimental updates** (top right, off by default) also gets test builds, marked *Pre-release* on the releases
+page, as soon as they are out. They can have new bugs. Leave it off to get only builds that have been played first.
+
 It never changes your saves or your settings. Files it replaces are kept in `manager\backup`.
 
 ### Mods it can install
