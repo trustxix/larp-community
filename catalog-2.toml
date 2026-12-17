@@ -1,0 +1,1021 @@
+# trustxix-custom (the manager) catalog.
+#
+# One [[mod]] entry per mod. The manager reads this file from the release repository on every start (when its
+# revision is higher than the one built into the exe), so adding a mod = adding an entry here and raising
+# `revision`. Paths: `from` = path inside the release asset (after `strip` leading folders), `to` = path inside
+# the runner folder (the one that holds bin\larp.exe). A `from` ending in `/**` copies a whole folder; a `from`
+# whose last part has `*` or `?` (schema 2) copies the matching files of that folder into the folder `to`.
+# Published as catalog-2.toml (managers 0.8.2+) and, made by tools/catalog_compat.py, as catalog.toml (schema 1,
+# without the mods that need schema 2) for older managers, which refuse a whole catalog they cannot follow.
+# `user_files` are the user's: put there only when missing, never replaced or removed.
+# Every placement below was read from the mod's own installer / docs (see docs/research/mod-manager-design.md).
+# `features`: mods that list the same feature are never installed together (only one trainer, one map editor...),
+# except an addon with the mod it requires. Each mod's features come from its own README (quoted beside it).
+# Keys used twice never stop an install: they are shown, with a one-click move.
+
+schema = 2
+revision = 23
+manager_version = "0.8.0"
+# Experimental channel (prereleases): managers with "Experimental updates" on take this one when it is newer.
+manager_version_experimental = "0.8.2"
+
+[runner]
+repo = "trustxix/larp-community"
+asset = "*-windows-nvidia*.zip"
+sums = "SHA256SUMS.txt"
+manager_asset = "trustxix-custom.exe"
+catalog_url = "https://raw.githubusercontent.com/trustxix/larp-community/main/catalog-2.toml"
+tested_game_sha256 = "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993"
+tested_game_size = 120181760
+
+# larp's own keys. The hotkeys of build 1.3.1.15 on are set in controls.ini (`hotkey_*`, `none` = off, applied
+# while the game runs); F10 is hard-wired, and so are all of them in older builds (the Keybinds page shows them
+# fixed there). (F7 also captures a frame in diagnostics builds: `hotkey_frame_capture`, not listed.)
+[[runner_keys]]
+action = "Force on-foot controls"
+default = "F5"
+config = { file = "controls.ini", key = "hotkey_force_on_foot", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Let the mouse go / take it back"
+default = "F6"
+config = { file = "controls.ini", key = "hotkey_capture", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "First-person view"
+default = "F7"
+config = { file = "controls.ini", key = "hotkey_first_person", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Vehicle camera auto-centre"
+default = "F8"
+config = { file = "controls.ini", key = "hotkey_auto_center", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Performance panel"
+default = "F9"
+config = { file = "controls.ini", key = "hotkey_perf_panel", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Analog trigger keys (minigames)"
+default = "F11"
+config = { file = "controls.ini", key = "hotkey_analog_triggers", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Settings menu (F10)"
+default = "F10"
+[[runner_keys]]
+action = "Mouse sensitivity down"
+default = "["
+config = { file = "controls.ini", key = "hotkey_sens_down", names = "larp", off = "none", live = true }
+[[runner_keys]]
+action = "Mouse sensitivity up"
+default = "]"
+config = { file = "controls.ini", key = "hotkey_sens_up", names = "larp", off = "none", live = true }
+
+# Key names as each mod documents them (see the comment above each list): the window writes a key with its
+# mod's name for it; `hex = true` mods also read 0xNN codes (keys not in their list are written so).
+[key_names]
+# The names larp's controls.ini takes for a keyboard key (mouse.rs parse_vk), as the hotkey_* lines are written.
+larp = [
+    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "A", "B", "C", "D", "E", "F", "G", "H",
+    "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0", "1", "2", "3", "4",
+    "5", "6", "7", "8", "9", "Space", "Tab", "Enter", "Backspace", "Insert", "Delete", "Home", "End", "PageUp",
+    "PageDown", "Up", "Down", "Left", "Right", "CapsLock", "Num0", "Num1", "Num2", "Num3", "Num4", "Num5", "Num6",
+    "Num7", "Num8", "Num9", "Num*", "Num+", "Num-", "Num.", "Num/", "-", "=", ",", ".", "/", "LBracket",
+    "RBracket", "\\", "`", "'",
+]
+# Dynamic Weather & Seasons' menu_key (its settings.rs HEAD comment, inputs.rs KEY_NAMES; Enter, Backspace and the
+# arrows work its menu and are refused).
+dws = [
+    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "A", "B", "C", "D", "E", "F", "G", "H",
+    "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0", "1", "2", "3", "4",
+    "5", "6", "7", "8", "9", "Num0", "Num1", "Num2", "Num3", "Num4", "Num5", "Num6", "Num7", "Num8", "Num9", "Home",
+    "End", "Insert", "Delete", "PageUp", "PageDown", "Tab", "Space", "Pause",
+]
+kerosene = [
+    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "B", "C", "E", "F", "G", "H", "I",
+    "J", "K", "L", "M", "N", "O", "P", "Q", "R", "T", "U", "V", "X", "Y", "Z", "0", "1", "2", "3", "4", "5", "6",
+    "7", "8", "9", "Home", "End", "Page Up", "Page Down", "Delete", "Insert", "Num 9", "Num *", "Num /", "Num -",
+    "Num +", "Num .", "Scroll Lock", "Pause", ";", "'", ",", ".", "/", "[", "]", "=",
+]
+vicemenu = [
+    "NUMPAD0", "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8", "NUMPAD9",
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V",
+    "W", "X", "Y", "Z", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "RETURN", "ESCAPE", "SPACE", "TAB",
+    "BACK", "INSERT", "DELETE", "HOME", "END", "PRIOR", "NEXT", "UP", "DOWN", "LEFT", "RIGHT", "MULTIPLY", "ADD",
+    "SUBTRACT", "DIVIDE", "DECIMAL",
+]
+vicehook = [
+    "`", "Insert", "Home", "Page Up", "Num 5", "Num *",
+]
+radio = [
+    "PGUP", "PGDN", "HOME", "END", "INSERT", "DELETE", "PAUSE", "NUMPLUS", "NUMMINUS", "A", "B", "C", "D", "E",
+    "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0",
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "[", "]", "-", "=",
+]
+achievements = [
+    "Backspace", "Tab", "Enter", "Shift", "Ctrl", "Alt", "Pause", "CapsLock", "Esc", "Space", "PgUp", "PgDn",
+    "End", "Home", "Left", "Up", "Right", "Down", "Insert", "Delete", "Num*", "Num+", "Num-", "Num.", "Num/",
+    "NumLock", "ScrollLock", ";", "=", ",", "-", ".", "/", "`", "[", "\\", "]", "'", "Num0", "Num1", "Num2",
+    "Num3", "Num4", "Num5", "Num6", "Num7", "Num8", "Num9", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K",
+    "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0", "1", "2", "3", "4", "5", "6",
+    "7", "8", "9",
+]
+sprint-indoors = [
+    "NUMPAD0", "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8", "NUMPAD9",
+    "INSERT", "DELETE", "HOME", "END", "PAGEUP", "PAGEDOWN", "PAUSE", "SCROLLLOCK", "A", "B", "C", "D", "E", "F",
+    "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0", "1",
+    "2", "3", "4", "5", "6", "7", "8", "9",
+]
+
+[features.trainer]
+what = "are both trainers (mod menus)"
+[features.object-placement]
+what = "both place objects, vehicles and people in the world (spooner / map editor)"
+[features.vehicle-garage]
+what = "both keep your cars in a garage and bring them back"
+[features.ragdoll-gore]
+# Agii's Euphoria README "CONFLICTS - DON'T USE THESE TOGETHER": GoreVI, BrutalFistfightsVI, other ragdoll/damage mods.
+what = "both change how people react to hits, bleed, fall and die (two of them double the effects)"
+[features.script-hook-vi]
+# Two different projects ship a ScriptHookVI.dll (nanoeray/ScriptHookVI, and the one StreetTalk carries); a mod imports
+# it by name, so with both loaded Windows can hand a mod the wrong one.
+what = "each loads its own ScriptHookVI.dll (two different script hooks of the same name)"
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "kerosene"
+name = "Kerosene"
+author = "ACDevkit"
+summary = "Story-mode mod menu / trainer: player, vehicles, weapons, wardrobe, spooner, teleports, world."
+license = "MIT"
+homepage = "https://github.com/ACDevkit/Kerosene"
+source = { kind = "github", repo = "trustxix/gta6-mod-kerosene", prerelease = true }
+asset = "Kerosene-*-larp.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Trainer"
+# README: "A story-mode menu"; "Spooner: place objects, vehicles and peds from a free camera"; "Saved Vehicles (1:1, up to 200)"
+features = ["trainer", "object-placement", "vehicle-garage"]
+requires = ["vicehook"]
+detect = ["mods/Kerosene.asi"]
+files = [
+    { from = "mods/Kerosene.asi", to = "mods/Kerosene.asi" },
+    { from = "mods/Kerosene/**", to = "mods/Kerosene" },
+]
+# Its own updater would bring back the xinput1_4.dll loader this runner does not need.
+exclude = ["mods/Kerosene/update.bat"]
+notes = [
+    "Runs on the shared official ViceHook (every ViceHook call Kerosene.asi imports is exported by ViceHook 0.9.1); its own ViceHook build and xinput1_4.dll loader are not installed: this build loads mods\\ViceHook.dll itself.",
+    "Settings > Hotkeys in the menu changes every key.",
+]
+keys = [
+    { action = "Open menu", default = "F4", config = { file = "mods/Kerosene/settings.ini", key = "menu_key", names = "kerosene" } },
+    { action = "Spooner mode", default = "Home", config = { file = "mods/Kerosene/settings.ini", key = "spooner_key", names = "kerosene", off = "none" } },
+    { action = "Ghost observer", default = "F1", config = { file = "mods/Kerosene/settings.ini", key = "ghost_key", names = "kerosene", off = "none" } },
+    { action = "Noclip", default = "F11", config = { file = "mods/Kerosene/settings.ini", key = "noclip_key", names = "kerosene", off = "none" } },
+    { action = "First person", default = "F12", config = { file = "mods/Kerosene/settings.ini", key = "first_person_key", names = "kerosene", off = "none" } },
+    { action = "Clean recording", default = "F3", config = { file = "mods/Kerosene/settings.ini", key = "clean_key", names = "kerosene", off = "none" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "menyoo"
+name = "Menyoo DX12"
+author = "joeplenty"
+summary = "Trainer with a DX12 overlay: vehicles, outfits, spooner, teleports, plugins."
+license = "Proprietary core (free for personal use), MIT addons"
+homepage = "https://github.com/joeplenty/menyoo-dx12"
+source = { kind = "github", repo = "trustxix/gta6-mod-menyoo" }
+asset = "Menyoo-DX12-v*-Windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+# The core dxgi.dll may not be repackaged: always downloaded from the official release.
+redistributable = false
+category = "Trainer"
+# README: "trainer, overlay ... mod menu"; "classic F9 Object Spooner"; docs/FEATURES.md "Saved Vehicles"
+features = ["trainer", "object-placement", "vehicle-garage"]
+detect = ["bin/mods/MenyooDX12.dll"]
+files = [
+    { from = "bins/trainer/dxgi.dll", to = "bin/mods/MenyooDX12.dll" },
+    { from = "menyooStuff/**", to = "bin/menyooStuff" },
+]
+user_files = [
+    "bin/menyooStuff/menyooConfig.ini",
+    "bin/menyooStuff/keybinds.ini",
+    "bin/menyooStuff/Favourites.ini",
+    "bin/menyooStuff/teleports.json",
+    "bin/menyooStuff/saved_outfits.json",
+    "bin/menyooStuff/startup_preset.ini",
+    "bin/menyooStuff/Vehicles/**",
+    "bin/menyooStuff/Outfits/**",
+    "bin/menyooStuff/Loadouts/**",
+    "bin/menyooStuff/Spooner/**",
+    "bin/menyooStuff/Maps/**",
+    "bin/menyooStuff/Headers/**",
+    "bin/menyooStuff/Screenshots/**",
+    "bin/menyooStuff/plugins/**",
+    "bin/menyooStuff/scripts/**",
+]
+notes = [
+    "Installed in Menyoo's mods-folder mode (bin\\mods\\MenyooDX12.dll): no dxgi.dll proxy, the game's DX12 files stay untouched.",
+    "Single-player trainer build (bins\\trainer). Downloaded from the official release: its licence does not allow repackaging.",
+]
+keys = [
+    { action = "Open menu", default = "F7", config = { file = "bin/menyooStuff/menyooConfig.ini", section = "settings", key = "open_key", format = "nameorvk" } },
+    { action = "Waypoint", default = "F6" },
+    { action = "Object spooner", default = "F9" },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "worldsmith"
+name = "WorldSmith Trainer VI"
+author = "worldsmithh"
+summary = "Trainer menu on the game's own script commands: guards, cars, money, looks, teleports."
+license = "GPL-3.0-or-later"
+homepage = "https://git.gtahub.st/WorldSmith/WorldSmithTrainerVI"
+source = { kind = "github", repo = "trustxix/gta6-mod-worldsmith" }
+asset = "worldsmith.dll"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Trainer"
+# README: "WorldSmith trainer"; "My cars: ... call any car from your garages" (no object placement)
+features = ["trainer", "vehicle-garage"]
+detect = ["mods/worldsmith.dll"]
+files = [{ from = "worldsmith.dll", to = "mods/worldsmith.dll" }]
+notes = ["Settings live in %LOCALAPPDATA%\\worldsmith and are shared with every launcher."]
+keys = [
+    { action = "Open menu", default = "F8", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_open", format = "vkhex" } },
+    { action = "Do the prompt's action", default = "F6", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_act", format = "vkhex" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "custom-radio"
+name = "GTA6 Custom Radio"
+author = "kunaiss (port of GTA6-FM by mastersword64)"
+summary = "Your own radio station: local music, YouTube and Plex, on the radio wheel."
+license = "No licence file (personal use)"
+homepage = "https://github.com/kunaiss/GTA-6-Custom-Radio-Station"
+source = { kind = "github", repo = "trustxix/gta6-mod-custom-radio" }
+asset = "GTA6-Custom-Radio.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = false
+category = "Audio"
+requires = ["vise"]
+detect = ["bin/plugins/gta6-custom-radio.asi"]
+files = [
+    { from = "plugins/gta6-custom-radio.asi", to = "bin/plugins/gta6-custom-radio.asi" },
+    { from = "plugins/gta6-custom-radio/**", to = "bin/plugins/gta6-custom-radio" },
+]
+user_files = [
+    "bin/plugins/gta6-custom-radio/radio.ini",
+    "bin/plugins/gta6-custom-radio/youtube.txt",
+    "bin/plugins/gta6-custom-radio/plex.txt",
+    "bin/plugins/gta6-custom-radio/logo.png",
+    "bin/plugins/gta6-custom-radio/state.ini",
+    "bin/plugins/gta6-custom-radio/music/**",
+    "bin/plugins/gta6-custom-radio/removed-music/**",
+    "bin/plugins/gta6-custom-radio/radio-menu-theme/**",
+]
+notes = [
+    "Put your songs in bin\\plugins\\gta6-custom-radio\\music. Settings: pause menu > Custom Radio Settings.",
+    "Downloaded from the official release: it has no licence that allows us to ship a copy.",
+]
+keys = [
+    { action = "Next song", default = "End", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_next_track", names = "radio", hex = true, off = "" } },
+    { action = "Previous song", default = "Home", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_prev_track", names = "radio", hex = true, off = "" } },
+    { action = "Play / pause", default = "Pause", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_pause", names = "radio", hex = true, off = "" } },
+    { action = "Volume up", default = "=", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_vol_up", names = "radio", hex = true, off = "" } },
+    { action = "Volume down", default = "-", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_vol_down", names = "radio", hex = true, off = "" } },
+    { action = "Fast-forward", default = "O", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_scrub_fwd", names = "radio", hex = true, off = "" } },
+    { action = "Rewind", default = "U", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_scrub_back", names = "radio", hex = true, off = "" } },
+    { action = "Next source", default = "PageDown", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_next_source", names = "radio", hex = true, off = "" } },
+    { action = "Previous source", default = "PageUp", config = { file = "bin/plugins/gta6-custom-radio/radio.ini", key = "key_prev_source", names = "radio", hex = true, off = "" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise"
+name = "VISE (script extender)"
+author = "letilav0"
+summary = "The script loader GTA6 Custom Radio, Palmshift and Open All Interiors run on (core)."
+license = "MIT"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+dependency = true
+category = "Loader"
+modules = ["xinput1_4.dll"]
+detect = ["bin/vise_core.dll"]
+# Core only. Its parts are entries of their own (vise-luau, vise-menu, vise-vfs, vise-mnk). Never installed: VISE's
+# ViceHook.dll bridge (the shared official ViceHook is the one ViceHook mods run on; two modules named ViceHook.dll
+# would clash), samples, SDK and tools.
+files = [
+    { from = "xinput1_4.dll", to = "bin/xinput1_4.dll" },
+    { from = "vise_core.dll", to = "bin/vise_core.dll" },
+    { from = "vise.ini", to = "bin/vise.ini" },
+    { from = "profiles/**", to = "bin/profiles" },
+    { from = "licenses/**", to = "bin/vise-licenses" },
+]
+user_files = ["bin/vise.ini"]
+notes = ["Installed automatically with the mods that need it, removed when none of them is on."]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise-luau"
+name = "VISE Luau scripts"
+author = "letilav0"
+summary = "VISE's Luau script runtime and its script library (ui kit, vehicle helpers, world navigation)."
+license = "MIT (Luau: MIT)"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+dependency = true
+category = "Loader"
+requires = ["vise"]
+detect = ["bin/plugins/vise-luau.asi"]
+files = [
+    { from = "plugins/vise-luau.asi", to = "bin/plugins/vise-luau.asi" },
+    { from = "scripts/lib/**", to = "bin/scripts/lib" },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise-menu"
+name = "VISE Menu"
+author = "letilav0"
+summary = "VISE's trainer menu and script manager (Open All Interiors lives in its Extensions page)."
+license = "MIT"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Trainer"
+# VISE README: "Built-in trainer (plugins/vise-menu.asi)"; "Object Spawner (... nudge/rotate/attach)" (no garage)
+features = ["trainer", "object-placement"]
+requires = ["vise"]
+detect = ["bin/plugins/vise-menu.asi"]
+files = [{ from = "plugins/vise-menu.asi", to = "bin/plugins/vise-menu.asi" }]
+keys = [
+    { action = "Open menu", default = "F4" },
+    { action = "Open menu (second key)", default = "Insert" },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise-vfs"
+name = "VISE runtime file overrides"
+author = "letilav0"
+summary = "Loose asset and data overrides from bin\\mods and bin\\mods\\stream (for mods that ship game files)."
+license = "MIT"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Loader"
+requires = ["vise"]
+detect = ["bin/plugins/vise-vfs.asi"]
+files = [{ from = "plugins/vise-vfs.asi", to = "bin/plugins/vise-vfs.asi" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise-mnk"
+name = "VISE mouse and keyboard"
+author = "letilav0"
+summary = "VISE's own mouse-and-keyboard layer. This build already has one: only for testing."
+license = "MIT"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Controls"
+requires = ["vise"]
+detect = ["bin/plugins/vise-mnk.asi"]
+files = [{ from = "plugins/vise-mnk.asi", to = "bin/plugins/vise-mnk.asi" }]
+notes = ["A second mouse-and-keyboard layer on top of larp's own (VISE's and the radio's installers both advise turning it off on such builds)."]
+keys = [{ action = "Mouse look", default = "F2" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "sumonoir-achievements"
+name = "SumoNoir Achievements"
+author = "SumoNoir"
+summary = "Achievement pop-ups, a progress list and the 100% checklist."
+license = "MIT"
+homepage = "https://github.com/Sumo1433/SumoNoir-Achievements"
+source = { kind = "github", repo = "trustxix/gta6-mod-sumonoir-achievements" }
+asset = "Achievements.dll"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Extras"
+detect = ["mods/Achievements.dll"]
+files = [{ from = "Achievements.dll", to = "mods/Achievements.dll" }]
+notes = ["Progress and settings live in data\\achievements (kept when the mod is turned off)."]
+keys = [
+    { action = "Open the achievement list", default = "F11", config = { file = "data/achievements/config.ini", key = "key", names = "achievements", hex = true, combos = true } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "mfg-unlocker"
+name = "MFG Unlocker"
+author = "dashdogy"
+summary = "DLSS multi frame generation controls (up to 6x) on RTX 20/30/40 cards. Needs frame generation on."
+license = "MIT"
+homepage = "https://github.com/dashdogy/MFG-Unlocker"
+source = { kind = "github", repo = "trustxix/gta6-mod-mfg-unlocker" }
+asset = "MFGUnlocker-v*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+gpu = "nvidia"
+category = "Graphics"
+detect = ["mods/MFGUnlocker.dll"]
+files = [{ from = "MFGUnlocker.dll", to = "mods/MFGUnlocker.dll" }]
+notes = ["The runner loads it before the graphics device, with Streamline (not as an ordinary mod). RTX 50 cards do not need it."]
+keys = [{ action = "MFG Unlocker menu", default = "Backspace" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+# The ViceHook family. One official ViceHook serves every ViceHook mod (checked 2026-12-14: Kerosene's own fork build
+# exports nothing the official 0.9.1 lacks, and every import of Kerosene, Heavy Weight, IMZ Map Editor and
+# NoQuickSwap is exported by 0.9.1). larp loads mods\ViceHook.dll itself and leaves the .asi files beside it to it.
+[[mod]]
+id = "vicehook"
+name = "ViceHook (script hook)"
+author = "0x000NULL (Ethan Aldrich)"
+summary = "Script hook and .asi loader the ViceHook mods run on."
+license = "MIT"
+homepage = "https://github.com/0x000NULL/vicehook"
+source = { kind = "github", repo = "trustxix/gta6-mod-vicehook" }
+asset = "ViceHook-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+dependency = true
+category = "Loader"
+modules = ["ViceHook.dll"]
+detect = ["mods/ViceHook.dll"]
+files = [{ from = "bin/ViceHook.dll", to = "mods/ViceHook.dll" }]
+# Plugin reload is off unless the user sets a key: one press unloads every plugin and loads it again, and a plugin
+# that leaves a thread running crashes the game then (2026-12-14: Real Brands, crash dump at
+# <Unloaded_RealBrands_BySFXenzo.asi>+0x3a5c after an accidental Insert). ViceHook's README: "Pick keys you never
+# type ... each press of the reload key reloads every plugin"; `none` = no key. This manager never changes mods
+# while the game runs, so nothing needs a reload.
+keys = [
+    { action = "Reload plugins", default = "Insert", install = "none", config = { file = "mods/ViceHook.ini", section = "keys", key = "reload_key", names = "vicehook", hex = true, off = "none" } },
+    { action = "Native console", default = "`", config = { file = "mods/ViceHook.ini", section = "keys", key = "console_key", names = "vicehook", hex = true, off = "none" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vicemenu"
+name = "ViceMenu"
+author = "0x000NULL (Ethan Aldrich)"
+summary = "ViceHook's own trainer menu; also runs ViceHook Lua mods (Garage)."
+license = "MIT"
+homepage = "https://github.com/0x000NULL/vicehook"
+source = { kind = "github", repo = "trustxix/gta6-mod-vicehook" }
+asset = "ViceHook-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Trainer"
+# ViceHook README: "ViceMenu, a full cheat menu"; "Prop editor"; "Garage: save the vehicle you sit in ... spawn one again"
+features = ["trainer", "object-placement", "vehicle-garage"]
+requires = ["vicehook"]
+detect = ["mods/ViceMenu.asi"]
+files = [{ from = "bin/ViceMenu.asi", to = "mods/ViceMenu.asi" }]
+notes = ["Its settings, keys and hotkeys are in mods\\ViceMenu.ini (kept when it is turned off)."]
+keys = [{ action = "Open menu", default = "F4", config = { file = "mods/ViceMenu.ini", section = "keys", key = "open", names = "vicemenu", hex = true, live = true } }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "garage"
+name = "Garage"
+author = "0x000NULL (Ethan Aldrich)"
+summary = "Save the cars you build and spawn them again; keeps your last car where you left it. A ViceMenu Lua mod."
+license = "MIT"
+homepage = "https://github.com/0x000NULL/vicehook"
+source = { kind = "github", repo = "trustxix/gta6-mod-vicehook" }
+asset = "garage-*.zip"
+sums = "SHA256SUMS.txt"
+version_from_asset = true
+redistributable = true
+category = "Vehicles"
+# README (ViceHook examples/garage): save the whole car and spawn it again; extends ViceMenu's garage (requires it)
+features = ["vehicle-garage"]
+requires = ["vicemenu"]
+detect = ["mods/scripts/garage/main.lua"]
+files = [{ from = "scripts/garage/**", to = "mods/scripts/garage" }]
+notes = ["ViceMenu > Lua mods > Garage. Saved cars are kept in ViceMenu's settings."]
+keys = [{ action = "Spawn the favourite car", default = "F11" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "heavy-weight"
+name = "Heavy Weight"
+author = "sweetbellly"
+summary = "Ten more body weight stages for Lucia and Jason, a body editor, belly physics. A Kerosene addon."
+license = "GPL-3.0"
+homepage = "https://github.com/sweetbellly/heavy-weight-kerosene"
+source = { kind = "github", repo = "trustxix/gta6-mod-heavy-weight" }
+asset = "HeavyWeight-*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Character"
+requires = ["kerosene"]
+detect = ["mods/HeavyWeight.asi"]
+files = [
+    { from = "mods/HeavyWeight.asi", to = "mods/HeavyWeight.asi" },
+    { from = "mods/Kerosene/addons/heavy-weight/**", to = "mods/Kerosene/addons/heavy-weight" },
+]
+user_files = ["mods/Kerosene/addons/heavy-weight/garments.ini", "mods/Kerosene/addons/heavy-weight/presets/**"]
+notes = [
+    "Kerosene menu > Addons > Heavy Weight. Back up your saves first; made and tested by its author under Vodka.",
+    "Don't use Kerosene's own Wardrobe > Body Shape for Jason and Lucia at the same time.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "imz-map-editor"
+name = "IMZ Map Editor"
+author = "TheImZguy"
+summary = "Map editor: place props, vehicles and peds from a free camera; maps saved and auto-loaded."
+license = "MIT"
+homepage = "https://github.com/TheImZguy/IMZMapEditor"
+source = { kind = "github", repo = "trustxix/gta6-mod-imz-map-editor" }
+asset = "IMZMapEditor-v*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "World"
+# README: "A map editor": place props, vehicles and peds from a free camera, maps saved
+features = ["object-placement"]
+requires = ["vicehook"]
+detect = ["mods/IMZMapEditor.asi"]
+files = [
+    { from = "IMZMapEditor.asi", to = "mods/IMZMapEditor.asi" },
+    { from = "IMZMapEditor/**", to = "mods/IMZMapEditor" },
+]
+user_files = ["mods/IMZMapEditor/Maps/**"]
+notes = ["Maps are saved in mods\\IMZMapEditor\\Maps (kept); maps in Maps\\Autoload load at every start. Settings > Editor Key changes F1."]
+keys = [{ action = "Open the editor", default = "F1" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "sprint-indoors"
+name = "Sprint Indoors & Hotel Fast Travel"
+author = "Derksniff"
+summary = "Run and sprint inside interiors and shops; fast travel between a hotel lobby and your room."
+license = "MIT"
+homepage = "https://gitlab.com/Derksniff/gta6-sprint-indoors-hotel-fast-travel"
+source = { kind = "github", repo = "trustxix/gta6-mod-sprint-indoors" }
+asset = "SprintIndoorsHotelFastTravel-*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Gameplay"
+requires = ["vicehook"]
+detect = ["mods/SprintIndoorsHotelFastTravel.asi"]
+files = [
+    { from = "manual-install/mods/SprintIndoorsHotelFastTravel.asi", to = "mods/SprintIndoorsHotelFastTravel.asi" },
+    { from = "manual-install/mods/SprintIndoorsHotelFastTravel.ini", to = "mods/SprintIndoorsHotelFastTravel.ini" },
+    { from = "manual-install/mods/SprintIndoorsHotelFastTravel-hotels.ini", to = "mods/SprintIndoorsHotelFastTravel-hotels.ini" },
+]
+user_files = ["mods/SprintIndoorsHotelFastTravel.ini", "mods/SprintIndoorsHotelFastTravel-hotels.ini"]
+notes = ["Ctrl + F in game opens its settings (or edit mods\\SprintIndoorsHotelFastTravel.ini)."]
+keys = [
+    { action = "Settings menu", default = "Ctrl+F" },
+    { action = "Hotel fast travel", default = "J", config = { file = "mods/SprintIndoorsHotelFastTravel.ini", key = "FastTravelKey", names = "sprint-indoors", hex = true, off = "none" } },
+    { action = "Hotel fast travel (upper choice)", default = "K", config = { file = "mods/SprintIndoorsHotelFastTravel.ini", key = "FastTravelUpKey", names = "sprint-indoors", hex = true, off = "none" } },
+    { action = "Turn the mod on / off", default = "none", config = { file = "mods/SprintIndoorsHotelFastTravel.ini", key = "ToggleKey", names = "sprint-indoors", hex = true, off = "none" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "x3gps"
+name = "x3GPS"
+author = "Alexr03"
+summary = "Better GPS routes (shortest or quickest, one-way streets, best side of the pin) and minimap zoom."
+license = "MIT"
+homepage = "https://github.com/Alexr03/x3GPS"
+source = { kind = "github", repo = "trustxix/gta6-mod-x3gps" }
+asset = "x3GPS-v*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Gameplay"
+detect = ["mods/x3GPS.dll"]
+# Since v0.2.0 the zip is x3GPS.dll and LICENSE.txt only; the mod writes x3gps.ini itself when a setting first
+# changes (and the Keybinds page writes it when the menu key is set). A player's existing x3gps.ini stays.
+files = [
+    { from = "x3GPS.dll", to = "mods/x3GPS.dll" },
+]
+user_files = ["mods/x3gps.ini"]
+keys = [{ action = "Open menu", default = "Home", config = { file = "mods/x3gps.ini", section = "x3gps", key = "open_key", format = "vk" } }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "open-all-interiors"
+name = "Open All Interiors"
+author = "AvixWinner"
+summary = "Unlocks doors and 733 story-locked places, keeps weapons usable indoors, teleports to named interiors."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/AvixWinner/open-all-interiors"
+source = { kind = "github", repo = "trustxix/gta6-mod-open-all-interiors" }
+asset = "open-all-interiors-v*.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "World"
+requires = ["vise-luau", "vise-menu"]
+detect = ["bin/scripts/open_access.luau"]
+files = [
+    { from = "scripts/open_access.luau", to = "bin/scripts/open_access.luau" },
+    { from = "scripts/lib/**", to = "bin/scripts/lib" },
+]
+notes = [
+    "VISE menu > Extensions > Open Access. Use a separate save: it changes what the story allows.",
+    "\"Unlock all story places\" is a switch in its menu; turn it off if anything about the story looks wrong.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "palmshift"
+name = "Palmshift"
+author = "Piixell"
+summary = "A car marketplace on the iFruit phone: 155 cars with photos, compare, buy with in-game money, two-car garage."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/Piixell/Palmshift"
+source = { kind = "github", repo = "trustxix/gta6-mod-palmshift" }
+asset = "Palmshift-*-win64.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Vehicles"
+# README: "manage a two-car garage on the iFruit phone"; "Request delivery"
+features = ["vehicle-garage"]
+requires = ["vise-luau"]
+detect = ["bin/scripts/palmshift_rt.luau"]
+files = [
+    { from = "bin/scripts/palmshift_rt.luau", to = "bin/scripts/palmshift_rt.luau" },
+    { from = "bin/scripts/palmshift_rt.png", to = "bin/scripts/palmshift_rt.png" },
+    { from = "bin/scripts/palmshift_photos/**", to = "bin/scripts/palmshift_photos" },
+]
+notes = [
+    "On the phone: Palmshift RT. Purchases spend in-game bank money: try it on a separate save first.",
+    "Installed as shipped (English text); its own installer also carries over data from Palmshift 0.1.0, which this does not.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Batch 2 (owner 2026-12-17). Placements from each mod's README / installer script, loaders from the binaries'
+# import tables (ViceHook.dll, ScriptHookVI.dll) and VISE's ABI rule (docs/abi.md: a host runs any plugin of its
+# major ABI with an equal or lower minor; VISE 0.5-0.7.1 are ABI 1.x), so no mod's own VISE copy is installed.
+[[mod]]
+id = "chaos-vi"
+name = "Chaos VI"
+author = "Ghostdudes"
+summary = "Chaos Mod: a random effect every few seconds, with Twitch and TikTok voting and Lua effect packs."
+license = "MIT"
+homepage = "https://github.com/Ghostdudes/Chaos-VI"
+source = { kind = "github", repo = "trustxix/gta6-mod-chaos-vi" }
+asset = "ChaosVI-*.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Gameplay"
+requires = ["vicehook"]
+detect = ["mods/ChaosVI.asi"]
+files = [
+    { from = "mods/ChaosVI.asi", to = "mods/ChaosVI.asi" },
+    { from = "mods/ChaosVI/**", to = "mods/ChaosVI" },
+]
+notes = [
+    "Ctrl+L starts and stops Chaos Mode; Ctrl+. opens its menu (hotkeys are changed there: Chaos VI Settings > Hotkeys).",
+    "The example effect packs start switched off. TikTok voting needs the TikTok Bridge from the mod's own download (Python); Twitch voting needs nothing.",
+]
+keys = [
+    { action = "Chaos Mode on / off", default = "Ctrl+L" },
+    { action = "Chaos VI menu", default = "Ctrl+." },
+    { action = "Effect list", default = "Ctrl+," },
+]
+
+[[mod]]
+id = "agiis-euphoria"
+name = "Agii's Euphoria"
+author = "Agnar"
+summary = "People stagger, grab wounds, crawl, beg and pass out when hit, punched, run over or after a fall; full in-game menu."
+license = "No licence named (personal use)"
+homepage = "https://github.com/Agnaren/agiis-euphoria"
+source = { kind = "github", repo = "trustxix/gta6-mod-agiis-euphoria" }
+asset = "Agiis-Euphoria-v*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Gameplay"
+# README "CONFLICTS - DON'T USE THESE TOGETHER": GoreVI, BrutalFistfightsVI, other ragdoll or damage mods.
+features = ["ragdoll-gore"]
+requires = ["vise-luau"]
+detect = ["bin/scripts/agiis_euphoria.luau"]
+files = [{ from = "scripts/agiis_euphoria.luau", to = "bin/scripts/agiis_euphoria.luau" }]
+notes = [
+    "F1 opens its menu (Main > Menu key changes it); Ctrl+Shift+R turns the mod on and off. Settings and saves stay in bin\\scripts\\.data\\agiis_euphoria.json.",
+    "Trainer options that change people's health (one-hit kills, NPC godmode, damage multipliers) fight it: turn those off while it runs.",
+]
+keys = [
+    { action = "Menu", default = "F1" },
+    { action = "Mod on / off", default = "Ctrl+Shift+R" },
+    { action = "Test reaction on the person aimed at", default = "Ctrl+Shift+T" },
+]
+
+[[mod]]
+id = "dynamic-weather-seasons"
+name = "Dynamic Weather & Seasons"
+author = "lagman (kGierek)"
+summary = "Eight seasons, weather chances, hurricanes, longer rain, day and night length, with an in-game menu in 16 languages."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/kGierek/dynamic-weather-seasons"
+source = { kind = "github", repo = "trustxix/gta6-mod-dynamic-weather-seasons" }
+asset = "DynamicWeatherSeasons-*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "World"
+requires = ["vicehook"]
+detect = ["mods/DynamicWeatherSeasons.asi"]
+files = [{ from = "DynamicWeatherSeasons.asi", to = "mods/DynamicWeatherSeasons.asi" }]
+notes = [
+    "Turn OFF larp's own Weather fix (F10 > Picture > Weather fix): this mod replaces it and does not run beside it (its README).",
+    "F12 (or hold R1 and press D-pad Left) opens its menu once a save is loaded. Settings: mods\\DynamicWeatherSeasons.ini, written by the menu.",
+]
+keys = [
+    { action = "Menu", default = "F12", config = { file = "mods/DynamicWeatherSeasons.ini", key = "menu_key", names = "dws", off = "off" } },
+]
+
+[[mod]]
+id = "leonida-exchange"
+name = "Leonida Exchange"
+author = "Geovannisz"
+summary = "A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe."
+license = "MIT"
+homepage = "https://github.com/Geovannisz/leonida-exchange"
+source = { kind = "github", repo = "trustxix/gta6-mod-leonida-exchange" }
+asset = "Leonida-Exchange-*-win64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Gameplay"
+requires = ["vise-luau"]
+detect = ["bin/plugins/LeonidaExchange.asi"]
+# Its Install.ps1: the plugin into the runner's plugins, the app scripts into <runner>\LeonidaExchange, the icon into
+# scripts\leonida_exchange. Its VISE copy (runtime\) is not installed: the shared VISE runs it (same ABI 1.1).
+files = [
+    { from = "runtime/plugins/LeonidaExchange.asi", to = "bin/plugins/LeonidaExchange.asi" },
+    { from = "scripts/leonida_exchange.luau", to = "bin/LeonidaExchange/leonida_exchange.luau" },
+    { from = "scripts/lib/**", to = "bin/LeonidaExchange/lib" },
+    { from = "scripts/leonida_exchange/**", to = "bin/scripts/leonida_exchange" },
+]
+notes = [
+    "On the phone: the sunset chart icon. BuckMe has to be unlocked in the story before money moves. Back up your saves first: its trades are kept in them.",
+    "Price history stays in bin\\LeonidaExchange.history.",
+]
+
+[[mod]]
+id = "the-contractor"
+name = "The Contractor"
+author = "ZazaTsar"
+summary = "Hit contracts from a phone app: stealth kills, disguises, kidnappings, long shots, mansions; pays into BuckMe."
+license = "GPL-3.0 (+ the author's additional terms)"
+homepage = "https://github.com/ZazaTsar/the-contractor"
+# Only betas so far (GitHub prereleases).
+source = { kind = "github", repo = "trustxix/gta6-mod-the-contractor", prerelease = true }
+asset = "The-Contractor-by-ZazaTsar-*.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+category = "Gameplay"
+requires = ["vise-luau"]
+detect = ["bin/scripts/contractor.luau"]
+# Its tools\contractor-setup.ps1: everything under files\ beside the runner, except VISE itself (profiles, licenses,
+# vise-luau.asi, the scripts\lib files that are not contractor_*), which the shared VISE provides.
+files = [
+    { from = "files/plugins/contractor-*", to = "bin/plugins" },
+    { from = "files/scripts/contractor*.luau", to = "bin/scripts" },
+    { from = "files/scripts/lib/contractor_*", to = "bin/scripts/lib" },
+    { from = "files/scripts/lib/disguise/**", to = "bin/scripts/lib/disguise" },
+]
+notes = [
+    "A beta. Phone out (Up arrow / D-pad up), then RB (Q) for the Contractor app. H whistles, J throws a coin; every key is set in its MORE page.",
+    "Progress stays in bin\\scripts\\.data\\contractor.json and bin\\contractor-pay.ledger.",
+]
+keys = [
+    { action = "Whistle (on a contract)", default = "H" },
+    { action = "Throw a coin (on a contract)", default = "J" },
+]
+
+[[mod]]
+id = "modmee"
+name = "Modmee Character Editor"
+author = "Modmee"
+summary = "In-game character editor: body sliders, wardrobe, tattoos, story bodies and saved characters."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/Modmee/modmee-character-editor"
+source = { kind = "github", repo = "trustxix/gta6-mod-modmee" }
+asset = "ModmeeCharacterEditor-*-Universal.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Appearance"
+requires = ["vise"]
+detect = ["bin/plugins/modmee.asi"]
+# Its installer's payload\editor goes into the runner's VISE folder; payload\runtime (its VISE 0.6.2 copy) is not
+# installed: the shared VISE runs it (ABI 1.1).
+files = [
+    { from = "payload/editor/plugins/modmee*", to = "bin/plugins" },
+    { from = "payload/editor/plugins/modmee_core/**", to = "bin/plugins/modmee_core" },
+]
+user_files = ["bin/plugins/modmee_shapes/**"]
+notes = [
+    "F5 in free roam opens the editor (larp's own F5, force on-foot controls, is moved on the Keybinds page). Choose Keep before closing F5 to apply clothes.",
+    "Picture packs (Build pictures) and clothing import are tools of the author's installer, not installed here.",
+]
+keys = [{ action = "Editor", default = "F5" }]
+
+[[mod]]
+id = "scripthook-vi"
+name = "ScriptHook VI"
+author = "nanoeray"
+summary = "ScriptHookV-style script hook with a C++ and Lua API (what VINet runs on)."
+license = "MIT"
+homepage = "https://github.com/nanoeray/ScriptHookVI"
+source = { kind = "github", repo = "trustxix/gta6-mod-scripthook-vi" }
+asset = "ScriptHookVI-v*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+dependency = true
+category = "Loader"
+features = ["script-hook-vi"]
+modules = ["winmm.dll"]
+detect = ["bin/ScriptHookVI.dll"]
+# Its README, larp: winmm.dll beside larp.exe; that loader loads ScriptHookVI.dll from its own folder (proxy_winmm.cpp),
+# and ScriptHookVI.dll loads every mod from <its folder>\mods\<ModName>\ (core.cpp LoadAsiMods): bin\mods\<ModName>.
+# Its NativeTrainerVI is a trainer and not part of this entry.
+files = [
+    { from = "winmm/winmm.dll", to = "bin/winmm.dll" },
+    { from = "ScriptHookVI.dll", to = "bin/ScriptHookVI.dll" },
+    { from = "mods/ScriptHookVI/ScriptHookVI.ini", to = "bin/mods/ScriptHookVI/ScriptHookVI.ini" },
+    { from = "licenses/**", to = "bin/scripthookvi-licenses" },
+]
+user_files = ["bin/mods/ScriptHookVI/ScriptHookVI.ini"]
+notes = ["Installed automatically with the mods that need it. Its mods live in bin\\mods\\<ModName>\\."]
+
+[[mod]]
+id = "vinet"
+name = "VINet"
+author = "Kassiter"
+summary = ".NET script host: run C# script mods (.dll) on ScriptHook VI, with hot reload."
+license = "MIT"
+homepage = "https://github.com/Kassiter/VINet"
+source = { kind = "github", repo = "trustxix/gta6-mod-vinet" }
+asset = "VINet-*.zip"
+sums = "SHA256SUMS.txt"
+redistributable = true
+category = "Tools"
+requires = ["scripthook-vi"]
+detect = ["bin/mods/VINet/VINet.asi"]
+files = [{ from = "mods/VINet/**", to = "bin/mods/VINet" }]
+notes = [
+    "Your own scripts go in bin\\mods\\VINet\\scripts\\. Needs .NET Framework 4.8 (part of Windows 10/11).",
+    "Its sample scripts use F7 to F11 (spawn, delete, follow); F10 is larp's menu, so the sample's F10 does both.",
+]
+keys = [
+    { action = "Sample: spawn a person", default = "F9" },
+    { action = "Sample: delete spawned people", default = "F10" },
+    { action = "Sample: switch spawn method", default = "F11" },
+    { action = "Sample: nearest person follows", default = "F7" },
+    { action = "Sample: release followers", default = "F8" },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Mods with no public release feed and no licence that lets us ship them: installed from the local mods folder
+# (manager setting), a newer zip dropped there is the update. Never built into the exe or put in a release.
+[[mod]]
+id = "no-quick-swap"
+name = "No Quick Swap"
+author = "unknown (gta6-mods.fr)"
+summary = "Stops the aim + Y / Triangle quick weapon swap; adds a Quick Swap switch under Quick Draw in Settings."
+license = "None given (personal use)"
+homepage = "https://gta6-mods.fr/en/no-quick-swap-removes-weapon-quick-swapping-while-aiming/"
+source = { kind = "local" }
+asset = "NoQuickSwap*.zip"
+category = "Gameplay"
+requires = ["vicehook"]
+detect = ["mods/NoQuickSwap.asi"]
+files = [{ from = "NoQuickSwap.asi", to = "mods/NoQuickSwap.asi" }]
+notes = ["From your local mods folder (no public download feed)."]
+
+[[mod]]
+id = "hot-reload"
+name = "HotReload"
+author = "unknown (gta6-mods.fr)"
+summary = "Reloads ViceHook .asi mods while the game runs when you add, replace or delete one."
+license = "None given (personal use)"
+homepage = "https://gta6-mods.fr/en/hot-reload-allows-hot-swapping-of-mods-while-game-is-running/"
+source = { kind = "local" }
+asset = "HotReload*.zip"
+category = "Tools"
+requires = ["vicehook"]
+detect = ["mods/HotReload.asi"]
+files = [{ from = "HotReload.asi", to = "mods/HotReload.asi" }]
+notes = ["From your local mods folder (no public download feed). For mod makers: it reloads plugins while you play."]
+
+[[mod]]
+id = "real-brands"
+name = "Real Brands"
+author = "SFXenzo"
+summary = "Real car and weapon brands in place of the game's made-up ones (Pegassi Infernus -> Lamborghini Infernus)."
+license = "None given (personal use)"
+homepage = "https://gta6-mods.fr/en/real-brands/"
+source = { kind = "local" }
+asset = "RealBrands_BySFXenzo_*.zip"
+category = "Interface"
+detect = ["mods/RealBrands_BySFXenzo.asi"]
+files = [{ from = "mods/RealBrands_BySFXenzo.asi", to = "mods/RealBrands_BySFXenzo.asi" }]
+notes = [
+    "From your local mods folder. Names change about a minute after the game starts; settings in mods\\RealBrands_BySFXenzo.ini (made on first start).",
+    "Reloading plugins while the game runs (ViceHook's reload key, HotReload) closes the game: Real Brands leaves its own thread running when it is unloaded. ViceHook's reload key is off in this install for that reason.",
+]
+keys = [{ action = "Run the name replacement again", default = "End" }]
+
+[[mod]]
+id = "gunecho"
+name = "GunEcho"
+author = "unknown (no public source)"
+summary = "Realistic gunshots: extra crack and boom, echoes off nearby walls, reverb tails, bullet whizz and ricochets."
+license = "None given (personal use)"
+homepage = ""
+source = { kind = "local" }
+asset = "GunEcho-*.zip"
+category = "Audio"
+requires = ["vicehook"]
+detect = ["mods/GunEcho.asi"]
+files = [
+    { from = "GunEcho.asi", to = "mods/GunEcho.asi" },
+    { from = "GunEcho.ini", to = "mods/GunEcho.ini" },
+]
+user_files = ["mods/GunEcho.ini"]
+notes = ["From your local mods folder. Every sound level is in mods\\GunEcho.ini; saved changes apply in game within 2 seconds."]
+
+[[mod]]
+id = "gore-vi"
+name = "GoreVI + Brutal Fistfights VI"
+author = "unknown (no public source)"
+summary = "Dismemberment, blood pools, kill slow motion and kept corpses, with brutal fist fights (hit-stop, injuries, knockouts)."
+license = "None given (personal use)"
+homepage = ""
+source = { kind = "local" }
+asset = "GoreVI-*.zip"
+category = "Gameplay"
+# Agii's Euphoria README lists GoreVI and BrutalFistfightsVI as "don't use these together".
+features = ["ragdoll-gore"]
+requires = ["vicehook"]
+detect = ["mods/GoreVI.asi"]
+files = [
+    { from = "mods/GoreVI.asi", to = "mods/GoreVI.asi" },
+    { from = "mods/GoreVI.ini", to = "mods/GoreVI.ini" },
+    { from = "mods/BrutalFistfightsVI.asi", to = "mods/BrutalFistfightsVI.asi" },
+    { from = "mods/BrutalFistfightsVI.ini", to = "mods/BrutalFistfightsVI.ini" },
+]
+user_files = ["mods/GoreVI.ini", "mods/BrutalFistfightsVI.ini"]
+notes = [
+    "From your local mods folder. Its menu page is in the VISE menu (Extensions > GoreVI) when VISE Menu is installed; without it, edit mods\\GoreVI.ini and mods\\BrutalFistfightsVI.ini.",
+    "Restart the game fully after changing it: reloading plugins while it runs is not safe (its README).",
+]
+keys = [
+    { action = "Emergency stop", default = "F11", config = { file = "mods/GoreVI.ini", section = "Controls", key = "StopKey", format = "vk", off = "0" } },
+]
+
+[[mod]]
+id = "radio-wheel"
+name = "Radio Wheel"
+author = "unknown (no public source)"
+summary = "A GTA V-style radio wheel: hold a key, point at a station, let go; podcasts on an On Demand page."
+license = "MIT"
+homepage = ""
+source = { kind = "local" }
+asset = "RadioWheel-v*.zip"
+category = "Audio"
+requires = ["vicehook"]
+detect = ["mods/RadioWheel.asi"]
+# Its README: RadioWheel.asi and RadioWheel\\ beside ViceHook.dll; the Menyoo settings page into Menyoo's plugins
+# (Menyoo runs from bin\\menyooStuff in this install).
+files = [
+    { from = "mods/RadioWheel.asi", to = "mods/RadioWheel.asi" },
+    { from = "mods/RadioWheel/**", to = "mods/RadioWheel" },
+    { from = "mods/menyooStuff/plugins/RadioWheelMenu.dll", to = "bin/menyooStuff/plugins/RadioWheelMenu.dll" },
+]
+notes = [
+    "From your local mods folder. Hold Z in a car or on foot with headphones; settings in mods\\RadioWheel.ini (written on first start) or Menyoo's Radio Wheel page.",
+    "No station logos or game font are included (Rockstar's); its tools make them from your own copy.",
+]
+keys = [{ action = "Open the wheel (hold)", default = "Z" }]
