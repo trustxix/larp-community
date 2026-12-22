@@ -14,7 +14,7 @@
 # Keys used twice never stop an install: they are shown, with a one-click move.
 
 schema = 2
-revision = 23
+revision = 24
 manager_version = "0.8.0"
 # Experimental channel (prereleases): managers with "Experimental updates" on take this one when it is newer.
 manager_version_experimental = "0.8.2"
@@ -623,7 +623,7 @@ keys = [{ action = "Open menu", default = "Home", config = { file = "mods/x3gps.
 id = "open-all-interiors"
 name = "Open All Interiors"
 author = "AvixWinner"
-summary = "Unlocks doors and 733 story-locked places, keeps weapons usable indoors, teleports to named interiors."
+summary = "Break into locked doors (kick, shoot or pick the lock), opens 733 story-locked places, keeps weapons usable indoors, teleports to named interiors."
 license = "GPL-3.0-or-later"
 homepage = "https://github.com/AvixWinner/open-all-interiors"
 source = { kind = "github", repo = "trustxix/gta6-mod-open-all-interiors" }
@@ -637,8 +637,10 @@ detect = ["bin/scripts/open_access.luau"]
 files = [
     { from = "scripts/open_access.luau", to = "bin/scripts/open_access.luau" },
     { from = "scripts/lib/**", to = "bin/scripts/lib" },
+    { from = "plugins/open_access_doors.asi", to = "bin/plugins/open_access_doors.asi" },
 ]
 notes = [
+    "Locked doors: use the BREAK IN prompt or shoot them open. \"Realistic doors\" off in its menu = doors unlock by themselves.",
     "VISE menu > Extensions > Open Access. Use a separate save: it changes what the story allows.",
     "\"Unlock all story places\" is a switch in its menu; turn it off if anything about the story looks wrong.",
 ]
