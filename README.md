@@ -1,113 +1,219 @@
-# larp community build: trustxix-custom (unofficial)
+# trustxix-custom: play GTA VI on your PC, with mods
 
-An unofficial Windows / NVIDIA build of [LarpCity](https://github.com/larpcity/larp) v1.3.1 with community
-fixes and optimizations merged, and a mod manager. It is **not** a LarpCity release: don't report its problems to the
-LarpCity project. Official builds: https://github.com/larpcity/larp/releases
+One small program that installs a community build of [LarpCity](https://github.com/larpcity/larp) (the software that
+runs the Xbox version of the game on a PC), keeps it up to date, and adds the mods you tick.
 
-**No game files are included.** You need your own copy of the game (the folder with `game_scarlett_master.exe`).
+- **You need your own copy of the game.** No game files are included, here or in the program.
+- This is **not an official LarpCity release**. Please don't report its problems to the LarpCity project. The official
+  builds are [here](https://github.com/larpcity/larp/releases).
 
-## Install (one file)
+**[Download trustxix-custom.exe](../../releases/latest)** (on that page, under *Assets*)
 
-1. Open the [latest release](../../releases/latest) and download **`trustxix-custom.exe`**.
-2. Put it anywhere (Desktop is fine) and double-click it. Windows may say "Windows protected your PC": click
-   **More info** > **Run anyway** (the exe is not code-signed).
-3. It finds the game (`game_scarlett_master.exe`), AmericasLauncher and any install already there by itself. Tick the
-   mods you want, then press **Apply**. It downloads this build and the mods, checks every file (SHA-256), and says
-   **Done. Everything is installed and checked.**
-4. Press **Play** (Series X, or Series S for cards with 12 GB or less). Or use AmericasLauncher: Apply puts
-   **trustxix-custom** on its Launch page (close the launcher before you press Apply); pick it there, choose Series X
-   or Series S and press **Launch Game**. The first start builds the shader cache (30-60 minutes); let it finish once.
+This page describes version 0.9.0 of the program. It is a test version for now:
+[get it here](../../releases/tag/v1.3.1.27), or turn on test versions in the one you have (**Experimental updates** in
+0.8). In the regular download (0.8.0) some buttons have other names.
 
-**Game settings** (beside Play) has the same settings as AmericasLauncher's Larpcity page: picture, upscaling, frames,
-memory budgets, HDR10, the NVIDIA shader heap, the F10 menu, controls and key bindings. Most also change in the game
-with F10.
+## What you need
 
-**Keybinds** (beside Game settings) shows every key of the game, the game build and the mods you have installed,
-and changes them: type a key or press **Record** and then the key, then **Save**. Game keys follow the Classic /
-Modern / Custom profile like AmericasLauncher's Controls tab; each mod's key is written the way that mod reads it.
-While you play, game keys saved there apply at once (build 1.3.1.13 on) and the key prompts follow;
-a mod that reads its keys only at start says so (change those in the mod's own in-game menu).
+- Windows 10 or 11, 64-bit
+- An NVIDIA RTX graphics card with a current driver
+- 32 GB of memory is advised. The game uses 27 to 34 GB, part of it from the Windows page file, so leave the page file
+  switched on.
+- The folder with your game: the one that has `game_scarlett_master.exe` in it. The build was tested with game version
+  1.0.2.1.
 
-The build has its own folder (`%LOCALAPPDATA%\trustxix-custom\build`); AmericasLauncher's Larpcity (Community)
-entry stays the official LarpCity build. If an older version of the manager put this build in that entry's folder,
-the manager offers to move it out (saves, settings and shader cache move with it).
+## Install
 
-Open the manager again at any time to turn mods on or off or to update; with **Update automatically** on, it installs
-new versions of the build and your mods when it opens. A copy of it is in every install folder.
+1. Download **trustxix-custom.exe** and put it anywhere, for example on your desktop.
+2. Double-click it. Windows may say "Windows protected your PC", because the program has no paid signature. Click
+   **More info**, then **Run anyway**. ([Is it safe?](#windows-or-my-antivirus-warns-me))
+3. It looks for your game and shows what it found. If it did not find the game, press **Search my PC** or **Choose
+   folder**.
+4. Tick the mods you want. You can start without any and add them later.
+5. Press **Apply** and wait for **Done. Everything is installed and checked.**
 
-**Experimental updates** (top right, off by default) also gets test builds, marked *Pre-release* on the releases
-page, as soon as they are out. They can have new bugs. Leave it off to get only builds that have been played first.
+## First start
 
-It never changes your saves or your settings. Files it replaces are kept in `manager\backup`.
+Press **Play**. The first start is slow: it prepares the graphics once and can take 30 to 60 minutes. A bar at the top
+of the game window shows how far it is. Let it finish; after that the game starts quickly.
 
-### Mods it can install
+Next to Play you choose which Xbox the game runs as. **Series X** looks best. Take **Series S** if your graphics card
+has 12 GB of memory or less.
 
-| Mod | By | Notes |
-|---|---|---|
-| [Kerosene](https://github.com/ACDevkit/Kerosene) | ACDevkit | trainer, F4; brings ViceHook |
-| [Menyoo DX12](https://github.com/joeplenty/menyoo-dx12) | joeplenty | trainer, F7 (larp's first-person key: the manager offers to move it) |
-| [WorldSmith Trainer VI](https://git.gtahub.st/WorldSmith/WorldSmithTrainerVI) | worldsmithh | trainer, F8 (larp's auto-centre key: the manager offers to move it) |
-| [GTA6 Custom Radio](https://github.com/kunaiss/GTA-6-Custom-Radio-Station) | kunaiss | your own radio station; brings [VISE](https://github.com/letilav0/VISE) |
-| [VISE Menu, file overrides, mouse and keyboard](https://github.com/letilav0/VISE) | letilav0 | VISE parts, each on its own |
-| [SumoNoir Achievements](https://github.com/Sumo1433/SumoNoir-Achievements) | SumoNoir | achievement pop-ups and list, F11 |
-| [MFG Unlocker](https://github.com/dashdogy/MFG-Unlocker) | dashdogy | frame generation past 2x on RTX 20/30/40 |
-| [ViceMenu, Garage](https://github.com/0x000NULL/vicehook) | 0x000NULL | ViceHook menu and garage |
-| [Heavy Weight](https://github.com/sweetbellly/heavy-weight-kerosene) | sweetbellly | needs Kerosene |
-| [IMZ Map Editor](https://github.com/TheImZguy/IMZMapEditor) | TheImZguy | map editor, F1 |
-| [Sprint Indoors & Hotel Fast Travel](https://gitlab.com/Derksniff/gta6-sprint-indoors-hotel-fast-travel) | Derksniff | J / K |
-| [x3GPS](https://github.com/Alexr03/x3GPS) | Alexr03 | GPS, Home |
-| [Open All Interiors](https://github.com/AvixWinner/open-all-interiors) | AvixWinner | VISE Luau script |
-| [Palmshift](https://github.com/Piixell/Palmshift) | Piixell | VISE Luau script |
+When a button is grey, the line above the buttons says why and what to do.
 
-Only one mod per job is installed: one trainer, one object placer (map editor or a trainer's spooner) and one
-car garage. Ticking one turns off the one it replaces and tells you why. The same key used twice is shown with a
-one-click fix, but never stops an install.
+If you use AmericasLauncher, close it before you press Apply. Afterwards its Launch page has **trustxix-custom**, and
+**Launch Game** there starts this build too.
 
-Each mod comes from its author's own release (checked against their checksum list where they publish one). Every mod
-above except Menyoo and the radio is also inside the exe for when the author's site is down; Menyoo and the radio are
-always downloaded from their authors (their licences don't allow copies). Report a mod's own problems to its author.
+## Mods
 
-Needs: Windows 10/11 64-bit, an NVIDIA RTX card, a current driver, 32 GB RAM advised (the game commits about
-27-34 GB of RAM + page file). `Larp\README.txt` in the full zip has the details and the steps without the manager.
+Tick a mod and press Apply to install it. Untick it and press Apply to take it out; your settings in the mod are kept.
+Mods that need another one bring it along.
 
-## What is in it
+Only one mod of each kind can be on: one mod menu, one map editor, one garage. If you tick a second one, the program
+asks before it turns the first one off.
 
-LarpCity main (`462460c0`, which holds everything in the official v1.3.1 release) plus:
+<!-- mods:start (made by tools/public_readme.py from catalog.toml; do not edit by hand) -->
+| Mod | By | What it does | Its main key |
+|---|---|---|---|
+| [Kerosene](https://github.com/ACDevkit/Kerosene) | ACDevkit | Story-mode mod menu / trainer: player, vehicles, weapons, wardrobe, spooner, teleports, world. | `F4` Open menu |
+| [Menyoo DX12](https://github.com/joeplenty/menyoo-dx12) | joeplenty | Mod menu / trainer: vehicles, outfits, object spooner, teleports, plugins. | `F7` Open menu |
+| [WorldSmith Trainer VI](https://git.gtahub.st/WorldSmith/WorldSmithTrainerVI) | worldsmithh | Mod menu / trainer: bodyguards, cars, money, looks, teleports. | `F8` Open menu |
+| [GTA6 Custom Radio](https://github.com/kunaiss/GTA-6-Custom-Radio-Station) | kunaiss (port of GTA6-FM by mastersword64) | Your own radio station in the car: your music files, YouTube, Spotify, Plex and more. | `End` Next song |
+| [VISE Menu](https://github.com/letilav0/VISE) | letilav0 | Mod menu / trainer. The menu Open All Interiors is in, too. | `F4` Open menu |
+| [VISE runtime file overrides](https://github.com/letilav0/VISE) | letilav0 | Lets mods replace game files without changing the game. Only needed when a mod asks for it. |  |
+| [VISE mouse and keyboard](https://github.com/letilav0/VISE) | letilav0 | A second mouse-and-keyboard layer, for testing. This build already has its own: leave it off. | `F2` Mouse look |
+| [SumoNoir Achievements](https://github.com/Sumo1433/SumoNoir-Achievements) | SumoNoir | Achievement pop-ups, a progress list and the 100% checklist. | `F11` Open the achievement list |
+| [MFG Unlocker](https://github.com/dashdogy/MFG-Unlocker) | dashdogy | More generated frames (3x and up) with DLSS frame generation on RTX 20, 30 and 40 cards. | `Backspace` MFG Unlocker menu |
+| [ViceMenu](https://github.com/0x000NULL/vicehook) | 0x000NULL (Ethan Aldrich) | Mod menu / trainer: player, vehicles, weapons, world. Also runs Lua mods such as Garage. | `F4` Open menu |
+| [Garage](https://github.com/0x000NULL/vicehook) | 0x000NULL (Ethan Aldrich) | Save the cars you build and bring them back; your last car stays where you left it. Comes with ViceMenu. | `F11` Spawn the favourite car |
+| [Heavy Weight](https://github.com/sweetbellly/heavy-weight-kerosene) | sweetbellly | Ten more body weight stages for Lucia and Jason, a body editor, belly physics. A Kerosene addon. |  |
+| [IMZ Map Editor](https://github.com/TheImZguy/IMZMapEditor) | TheImZguy | Map editor: place props, vehicles and peds from a free camera; maps saved and auto-loaded. | `F1` Open the editor |
+| [Sprint Indoors & Hotel Fast Travel](https://gitlab.com/Derksniff/gta6-sprint-indoors-hotel-fast-travel) | Derksniff | Run and sprint inside interiors and shops; fast travel between a hotel lobby and your room. | `Ctrl+F` Settings menu |
+| [x3GPS](https://github.com/Alexr03/x3GPS) | Alexr03 | Better GPS routes (shortest or quickest, one-way streets, best side of the pin) and minimap zoom. | `Home` Open menu |
+| [Open All Interiors](https://github.com/AvixWinner/open-all-interiors) | AvixWinner | Break into locked doors (kick, shoot or pick the lock), visit 733 places the story keeps closed, use your weapons indoors, teleport to interiors by name. | `Ctrl+Shift+O` Open everything on / off |
+| [Palmshift](https://github.com/Piixell/Palmshift) | Piixell | A car marketplace on the iFruit phone: 155 cars with photos, compare, buy with in-game money, two-car garage. |  |
+| [Chaos VI](https://github.com/Ghostdudes/Chaos-VI) | Ghostdudes | Chaos Mod: a random effect every few seconds, with Twitch and TikTok voting and Lua effect packs. | `Ctrl+L` Chaos Mode on / off |
+| [Agii's Euphoria](https://github.com/Agnaren/agiis-euphoria) | Agnar | People stagger, grab wounds, crawl, beg and pass out when hit, punched, run over or after a fall; full in-game menu. | `F1` Menu |
+| [Dynamic Weather & Seasons](https://github.com/kGierek/dynamic-weather-seasons) | lagman (kGierek) | Eight seasons, falling snow, weather chances, hurricanes, longer rain, day and night length, with an in-game menu in 16 languages. | `F12` Menu |
+| [Leonida Exchange](https://github.com/Geovannisz/leonida-exchange) | Geovannisz | Does not start yet: it needs a newer VISE. A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe. |  |
+| [The Contractor](https://github.com/ZazaTsar/the-contractor) | ZazaTsar | Hit contracts from a phone app: stealth kills, disguises, kidnappings, long shots, mansions; pays into BuckMe. | `H` Whistle (on a contract) |
+| [Modmee Character Editor](https://github.com/Modmee/modmee-character-editor) | Modmee | In-game character editor: body sliders, wardrobe, tattoos, story bodies and saved characters. | `F5` Editor |
+| [VINet](https://github.com/Kassiter/VINet) | Kassiter | Runs mods written in C#. Does nothing by itself: install it when a mod asks for it. | `Insert` Load the C# mods again |
 
-- PR #4059 (SSR pre-passes on wave32) and PR #3096 (RT local shadow atlas): fix the blocky shadow/reflection squares
-- 67 approved community fix PRs
-- LarpCeption ports: CPU rework / lighting split, denormal flush, async Opus audio (libopus 1.5.2), NoxVI texture
-  heap; recompilation, heap-ahead and in-place are included but **off** by default in the launcher
-- The VODKA optimizations merge: larpcity performance PRs, CPU work, shader translator passes and their fixes
-  (passes that broke ped clothing in testing stay off by default)
-- The VODKA v0.6.2 port: larpcity PRs #5693 (tiled alias pool copies), #5479 (GPU detiling of large BC mips), #4910,
-  #5400, #5691 (texture heap compaction) and #5692 (geometry chunk heaps)
-- The explosion crash fix (larpcity PR #2187: no "device removed" when a drug lab or other big effect blows up)
-- VODKA v0.6.3/v0.7.0 items: #844, #889, #765, #939, #384, #905, #857, #909, #737, #677; Tequila's mip heap index
-- Vehicle controls: left click shoots and right click aims (weapon out) in every vehicle; planes and helicopters
-  fly with W/A/S/D, Shift/Ctrl throttle and Q/E rudder
-- Constant tables read through root SRVs (larpcity #3458), cheaper console multiplies, VODKA #641 #402 #758 #861
-- Keyboard/mouse controls and F10 settings additions
-- Frame generation past 2x: MFG Unlocker on by default (built-in unlocker on RTX 40 for 3x-6x; RTX 50 native);
-  for RTX 20/30, AmericasLauncher's MFG Unlocker install (`mods\`) is loaded before the device with the NVIDIA
-  Streamline 2.14.16 DLLs shipped in `bin\streamline`. In game: F10 > Upscaling: DLSS; F10 > Frames: Frame
-  generator DLSS, Frame generation 3x
-- A fix for the D3D12 memory allocator shim (texture heaps could grow past the VRAM budget)
-- The shader translator is exact by default: no optimization in this build changes the picture (the two inexact float
-  modes are opt-in)
-- F10: classic menu by default, key picker fix for media keys, right mouse button in vehicles fixed
-- Mouse pointer on the game's own menus, phone, laptop and keypads (from the Ferreira fork, GPL-3.0): **off** by
-  default (`LARP_MENU_MAPPINGS=1` + `LARP_MENU_CURSOR=1`), still being finished
-- `trustxix-custom.exe`: installer, updater and mod manager (replaces INSTALL.cmd / VERIFY.cmd)
+These have no download the program can use. If you have the zip of one, put it in a folder, choose that folder
+under **Your own mods**, and the mod appears in the list:
 
-The exe is built for any x86-64 CPU (no CPU-specific code generation; AVX2/AVX-512 paths are chosen at run time).
+| Mod | By | What it does | Its main key |
+|---|---|---|---|
+| [No Quick Swap](https://gta6-mods.fr/en/no-quick-swap-removes-weapon-quick-swapping-while-aiming/) | unknown (gta6-mods.fr) | Stops the aim + Y / Triangle quick weapon swap; adds a Quick Swap switch under Quick Draw in Settings. |  |
+| [HotReload](https://gta6-mods.fr/en/hot-reload-allows-hot-swapping-of-mods-while-game-is-running/) | unknown (gta6-mods.fr) | Reloads ViceHook .asi mods while the game runs when you add, replace or delete one. |  |
+| [Real Brands](https://gta6-mods.fr/en/real-brands/) | SFXenzo | Real car and weapon brands in place of the game's made-up ones (Pegassi Infernus -> Lamborghini Infernus). | `End` Run the name replacement again |
+| GunEcho | unknown (no public source) | Realistic gunshots: extra crack and boom, echoes off nearby walls, reverb tails, bullet whizz and ricochets. |  |
+| GoreVI + Brutal Fistfights VI | unknown (no public source) | Dismemberment, blood pools, kill slow motion and kept corpses, with brutal fist fights (hit-stop, injuries, knockouts). | `F11` Emergency stop |
+| Radio Wheel | unknown (no public source) | A GTA V-style radio wheel: hold a key, point at a station, let go; podcasts on an On Demand page. | `Z` Open the wheel (hold) |
+<!-- mods:end -->
 
-## Known issue
+The mods belong to their authors. If a mod itself misbehaves, tell its author (the link in the table). Not every
+combination of mods has been tried.
 
-Wheelchair mission (Lucia pushes the wheelchair): the mouse buttons don't shoot, only W. Workaround: F10 > Controls >
-Keyboard driving **off**, and back on afterwards for cars.
+## Keys
 
-## Source and license
+Press **Keybinds** in the program to see and change every key: those of the game, of this build, and of the mods you
+installed. Press **Record**, then the key, then **Save**.
 
-GPL-3.0-or-later, like LarpCity (`LICENSE`). The complete source of the exact build is attached to each release as
-`trustxix-custom-v<version>-source.zip`.
+These keys belong to the build itself:
+
+<!-- keys:start (made by tools/public_readme.py from catalog.toml; do not edit by hand) -->
+| Key | What it does |
+|---|---|
+| `F5` | Force on-foot controls |
+| `F6` | Let the mouse go / take it back |
+| `F7` | First-person view |
+| `F8` | Vehicle camera auto-centre |
+| `F9` | Performance panel |
+| `F10` | Settings menu |
+| `F11` | Analog trigger keys (minigames) |
+| `[` | Mouse sensitivity down |
+| `]` | Mouse sensitivity up |
+<!-- keys:end -->
+
+If two things use the same key, the program shows it under **Conflicts**. For many mods it can move the key with one
+click.
+
+## Settings
+
+**Game settings** in the program has the picture, upscaling, frame rate, memory and control settings. In the game,
+**F10** opens the same kind of menu, and most changes there work at once.
+
+## Update
+
+Open trustxix-custom.exe. With **Update automatically** on, it installs new versions of the build and of your mods when
+it opens. When there is a new version of the program itself, a line at the top offers it: press **Update the manager**.
+
+**Test versions** gets you new builds earlier. They can have new bugs, so leave it off if you just want to play.
+
+Your saves are never changed.
+
+## Uninstall
+
+To take out only mods, untick them and press **Apply**.
+
+To remove everything:
+
+1. Close the game and trustxix-custom.
+2. Want to keep your saves? Copy the folder `data\7952987A\saves` out of the install folder. (Press **Open** next to
+   *Install folder* in the program to get there.)
+3. Press Windows+R, type `%LOCALAPPDATA%` and press Enter. Delete the folder `trustxix-custom`. The build, its mods and
+   your saves are in it. If you chose another install folder, delete that one as well.
+4. Delete `trustxix-custom.exe`.
+5. If you use AmericasLauncher, remove trustxix-custom from its Launch page.
+
+Your game files stay where they are.
+
+## Something is wrong
+
+**Play is grey.** Read the line above the buttons. Usually it says to press Apply.
+
+**The game did not start, or closed by itself.** Try once more. If it happens again, turn off the mods you added last,
+press Apply, and try without them.
+
+**"Your game files were not found."** Press **Choose folder** and pick the folder that has `game_scarlett_master.exe`
+in it.
+
+**A download failed.** Check your internet connection, wait a few minutes and press **Apply** again. The download site
+allows a limited number of requests per hour.
+
+**A mod stopped working, or files are missing.** Press **Repair** under the mod's name. Its own files are put back;
+your settings stay.
+
+**A mod says "not completely installed".** Its installation was cut off. Connect to the internet and press **Apply**
+again, or untick the mod and press **Apply** to take it out.
+
+**A new version of this program did not start.** It puts the version you had before back, opens it and tells you so.
+You can go on with that one. The file ending in `.failed` beside it is the version that did not start; leave it, it is
+removed later.
+
+**One key does two things.** Look under **Conflicts**, or change the key on the **Keybinds** page.
+
+**Wheelchair mission: the mouse buttons do nothing.** In the game: F10 > Controls > Keyboard driving off. Turn it on
+again afterwards.
+
+### Windows or my antivirus warns me
+
+The program has no paid Windows signature, and it downloads and unpacks files. Some antivirus programs distrust that. If yours removes
+the program or a file, restore it there and allow the folder `%LOCALAPPDATA%\trustxix-custom`.
+
+Only download it from this page. You can check that your copy is the real one:
+
+1. In the download folder, hold Shift, right-click an empty spot and choose the terminal or PowerShell entry.
+2. Type `Get-FileHash trustxix-custom.exe` and press Enter.
+3. Compare the long code with the one for `trustxix-custom.exe` in `SHA256SUMS.txt` on the release page. They must be
+   the same (capital letters don't matter).
+
+From 0.9.0 on, the program checks everything it downloads from this project: every file against its checksum, and the
+checksums and the mod list against our own signature. What is not signed by us is not used.
+
+### Where the logs are
+
+- The program's own log: `%LOCALAPPDATA%\trustxix-custom\manager.log`
+- The game's log: `logs\play.log` in the install folder. It is written anew at every start, so copy it before you start
+  the game again.
+
+Tick **Details** in the program for buttons that open both folders.
+
+## Report a problem
+
+Problems with this program or this build: open an [issue](../../issues). Please write
+
+- what you did, what you expected and what happened,
+- the version at the top of the window and the version next to *Game build*,
+- your graphics card and the mods that are on,
+
+and attach the two logs. Your Windows user name is taken out of `manager.log`; look through `play.log` yourself before
+you post it.
+
+## More
+
+- [What is in this build](WHATS-INSIDE.md): the technical list
+- The complete source code of each version is attached to its release. Licence: GPL-3.0-or-later (`LICENSE`).
