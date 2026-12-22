@@ -9,7 +9,7 @@ runs the Xbox version of the game on a PC), keeps it up to date, and adds the mo
 
 **[Download trustxix-custom.exe](../../releases/latest)** (on that page, under *Assets*)
 
-This page describes version 0.9.0 of the program. It is a test version for now:
+This page describes version 0.9.1 of the program. It is a test version for now:
 [get it here](../../releases/tag/v1.3.1.27), or turn on test versions in the one you have (**Experimental updates** in
 0.8). In the regular download (0.8.0) some buttons have other names.
 
@@ -164,8 +164,9 @@ in it.
 **A download failed.** Check your internet connection, wait a few minutes and press **Apply** again. The download site
 allows a limited number of requests per hour.
 
-**A mod stopped working, or files are missing.** Press **Repair** under the mod's name. Its own files are put back;
-your settings stay.
+**A mod stopped working, or files are missing.** Press **Verify integrity of files** under the mod's
+name. If a file is missing or changed, the program lists it and asks whether to put the mod's files back; your settings
+stay. (**Repair** in older versions.)
 
 **A mod says "not completely installed".** Its installation was cut off. Connect to the internet and press **Apply**
 again, or untick the mod and press **Apply** to take it out.

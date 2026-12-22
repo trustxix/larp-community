@@ -3,9 +3,9 @@
 # The fields are described in the manager's src/catalog.rs, the reasons behind the entries in its docs/CATALOG.md.
 
 schema = 2
-revision = 25
+revision = 26
 manager_version = "0.8.0"
-manager_version_experimental = "0.9.0"
+manager_version_experimental = "0.9.1"
 
 [runner]
 repo = "trustxix/larp-community"
@@ -1028,6 +1028,6 @@ keys = [{ action = "Open the wheel (hold)", default = "Z" }]
 # repo: trustxix/larp-community
 # for: mod list
 # file: catalog-2.toml
-# sha256: fbcd76081236742ae1fe26ea929e04531beb973626782874d67e13764bf61fb9
+# sha256: 4cdb0aa9e1a5b9e70fd35183cf5c943f8286342d8ce4f3c20ccf477424f62cdc
 # key: 59727c4c71ae5a0d
-# signature: 26a98294691e09ff9fd4f0773887391202498a759b50015d57b389a485184ed492f42a3ea36e112d4c3c62ad6423dfa83d874a772b01849ebc494cdba83aac0c
+# signature: 4792230a7844d94b2fa26ffb9848d376256de08c6633f1c4e629a1f866b7e98a87a6bbf69050d4677053ee5d81eeffd99ccad421172356472e9c51fdc13c9209
