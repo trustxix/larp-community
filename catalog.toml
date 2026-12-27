@@ -4,7 +4,7 @@
 # The fields are described in the manager's src/catalog.rs, the reasons behind the entries in its docs/CATALOG.md.
 
 schema = 1
-revision = 26
+revision = 27
 manager_version = "0.8.0"
 manager_version_experimental = "0.9.1"
 
@@ -454,7 +454,7 @@ notes = [
     "Turn on DLSS frame generation in the game first: F10 > Upscaling and F10 > Frames.",
     "RTX 50 cards don't need it. Backspace opens its menu.",
 ]
-keys = [{ action = "MFG Unlocker menu", default = "Backspace", config = { file = "bin/RTX40MFG-UI.ini", section = "Overlay", key = "ToggleKey", format = "vk" } }]
+keys = [{ action = "MFG Unlocker menu", default = "Backspace", config = { file = "bin/MFG-Unlocker/RTX40MFG-UI.ini", section = "Overlay", key = "ToggleKey", format = "vk" } }]
 
 # ---------------------------------------------------------------------------------------------------------------
 [[mod]]
@@ -596,7 +596,7 @@ files = [
 ]
 user_files = ["mods/SprintIndoorsHotelFastTravel.ini", "mods/SprintIndoorsHotelFastTravel-hotels.ini"]
 notes = [
-    "Ctrl+F in the game opens its settings. In a hotel lobby, J takes you to your room and back.",
+    "Ctrl+F in the game opens its settings; the key can be changed there. In a hotel lobby, J takes you to your room and back.",
 ]
 keys = [
     { action = "Settings menu", default = "Ctrl+F" },
@@ -610,7 +610,7 @@ keys = [
 id = "x3gps"
 name = "x3GPS"
 author = "Alexr03"
-summary = "Better GPS routes (shortest or quickest, one-way streets, best side of the pin) and minimap zoom."
+summary = "Better GPS routes (shortest or quickest, one-way streets, best side of the pin), arrows on the road and over turns, automatic turn signals and minimap zoom."
 license = "MIT"
 homepage = "https://github.com/Alexr03/x3GPS"
 source = { kind = "github", repo = "trustxix/gta6-mod-x3gps" }
@@ -668,7 +668,7 @@ keys = [
 id = "palmshift"
 name = "Palmshift"
 author = "Piixell"
-summary = "A car marketplace on the iFruit phone: 155 cars with photos, compare, buy with in-game money, two-car garage."
+summary = "A vehicle marketplace on the iFruit phone: 155 cars and 9 motorcycles with photos, bought with in-game money into your own garage, and sold again."
 license = "GPL-3.0-or-later"
 homepage = "https://github.com/Piixell/Palmshift"
 source = { kind = "github", repo = "trustxix/gta6-mod-palmshift" }
@@ -683,9 +683,10 @@ files = [
     { from = "bin/scripts/palmshift_rt.luau", to = "bin/scripts/palmshift_rt.luau" },
     { from = "bin/scripts/palmshift_rt.png", to = "bin/scripts/palmshift_rt.png" },
     { from = "bin/scripts/palmshift_photos/**", to = "bin/scripts/palmshift_photos" },
+    { from = "bin/plugins/PalmshiftInventory.asi", to = "bin/plugins/PalmshiftInventory.asi" },
 ]
 notes = [
-    "On the phone: Palmshift RT. What you buy is paid from your bank account in the game: try it on a separate save first.",
+    "On the phone: Palmshift RT. Buying and selling changes your garage and your bank account in the game, and an autosave keeps it: back up your saves first.",
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -733,7 +734,11 @@ category = "Gameplay"
 features = ["ragdoll-gore"]
 requires = ["vise-luau"]
 detect = ["bin/scripts/agiis_euphoria.luau"]
-files = [{ from = "scripts/agiis_euphoria.luau", to = "bin/scripts/agiis_euphoria.luau" }]
+files = [
+    { from = "scripts/agiis_euphoria.luau", to = "bin/scripts/agiis_euphoria.luau" },
+    { from = "scripts/lib/**", to = "bin/scripts/lib" },
+    { from = "plugins/AgiisCompatibility.asi", to = "bin/plugins/AgiisCompatibility.asi" },
+]
 notes = [
     "F1 opens its menu. Ctrl+Shift+R turns the mod on and off.",
     "Turn off one-hit kills, invincible people and damage options in your trainer while you use it.",
@@ -769,10 +774,9 @@ keys = [
 
 [[mod]]
 id = "leonida-exchange"
-on_hold = "It cannot be installed for now. It comes back with an update of this list; a copy you already have is left alone."
 name = "Leonida Exchange"
 author = "Geovannisz"
-summary = "Does not start yet: it needs a newer VISE. A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe."
+summary = "A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe."
 license = "MIT"
 homepage = "https://github.com/Geovannisz/leonida-exchange"
 source = { kind = "github", repo = "trustxix/gta6-mod-leonida-exchange" }
@@ -975,6 +979,6 @@ keys = [{ action = "Open the wheel (hold)", default = "Z" }]
 # repo: trustxix/larp-community
 # for: mod list
 # file: catalog.toml
-# sha256: a06084a843cc9ad6a2cd79472abce813ee6313182cb5282b3f12dce168d15b2c
+# sha256: c8db5d5ef743fd709af4bd304b517bfe63501af4e7b77161d2d5cebc17fbd885
 # key: 59727c4c71ae5a0d
-# signature: 521299657f6702211a39be29b5a451dff4f0a856a4029b35ba09663e561b1462713b2444088b18c13889b0a1c517b8e3be0715284ac3e88c82ac3821ec6c810c
+# signature: 00e9acf5727692658a8f96deda7cf4ae3d8c9a19f3d0e43f1b6cb90f33632aa6ccf34be7f96ee04a1c1cffb21cfd4e817ae3012cc43af27199e9836d43c31a00
