@@ -1,12 +1,12 @@
-# Schema 1 copy of catalog-2.toml for managers before 0.8.2 (tools/catalog_compat.py); without: modmee, the-contractor.
+# Schema 1 copy of catalog-2.toml for managers before 0.8.2 (tools/catalog_compat.py); without: 205evo2, deltas4, golfgti, modmee, real-florida, real-florida-far, real-florida-names, real-florida-phone, real-vehicles-pack, s21carloader, the-contractor, total-traffic-controller, valoria-cars, valoria-sounds.
 # The mod list of trustxix-custom, the installer and mod manager of this build.
 # The manager reads the newest one from this address at every start; nothing here needs to be changed by hand.
 # The fields are described in the manager's src/catalog.rs, the reasons behind the entries in its docs/CATALOG.md.
 
 schema = 1
-revision = 27
+revision = 29
 manager_version = "0.8.0"
-manager_version_experimental = "0.9.1"
+manager_version_experimental = "0.9.4"
 
 [runner]
 repo = "trustxix/larp-community"
@@ -134,6 +134,8 @@ what = "both place objects, cars and people in the world (spooner or map editor)
 what = "both keep your cars in a garage and bring them back"
 [features.ragdoll-gore]
 what = "both change how people react to hits, bleed, fall and die"
+[features.real-names]
+what = "both give the guns their real names"
 [features.script-hook-vi]
 what = "each need their own version of the same loader (ScriptHook VI)"
 
@@ -239,6 +241,7 @@ notes = [
 ]
 keys = [
     { action = "Open menu", default = "F8", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_open", format = "vkhex" } },
+    { action = "Open menu (second key)", default = "\\", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_open2", format = "vkhex", off = "0" } },
     { action = "Do the prompt's action", default = "F11", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_act", format = "vkhex" } },
     { action = "First person", default = "F12", config = { base = "localappdata", file = "worldsmith/settings.txt", key = "key_fp", format = "vkhex", off = "0" } },
 ]
@@ -277,7 +280,7 @@ user_files = [
     "bin/plugins/gta6-custom-radio/radio-menu-theme/**",
 ]
 notes = [
-    "Put your songs in bin\\plugins\\gta6-custom-radio\\music in the install folder. Settings are in the game: pause menu > Custom Radio Settings.",
+    "Put your songs in bin\\plugins\\gta6-custom-radio\\music in the install folder. Settings are in the game's pause menu, right below Settings: Custom Radio Settings.",
     "Needs the internet to install: there is no copy of it inside this program.",
 ]
 keys = [
@@ -389,6 +392,25 @@ category = "Loader"
 requires = ["vise"]
 detect = ["bin/plugins/vise-vfs.asi"]
 files = [{ from = "plugins/vise-vfs.asi", to = "bin/plugins/vise-vfs.asi" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "vise-textures"
+name = "VISE pictures"
+author = "letilav0"
+summary = "Lets mods replace pictures in the game without changing the game."
+license = "MIT"
+homepage = "https://github.com/letilav0/VISE"
+source = { kind = "github", repo = "trustxix/gta6-mod-vise" }
+asset = "VISE-Runner-Bundle-*-windows-x64.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+redistributable = true
+dependency = true
+category = "Loader"
+requires = ["vise"]
+detect = ["bin/plugins/vise-textures.asi"]
+files = [{ from = "plugins/vise-textures.asi", to = "bin/plugins/vise-textures.asi" }]
 
 # ---------------------------------------------------------------------------------------------------------------
 [[mod]]
@@ -610,7 +632,7 @@ keys = [
 id = "x3gps"
 name = "x3GPS"
 author = "Alexr03"
-summary = "Better GPS routes (shortest or quickest, one-way streets, best side of the pin), arrows on the road and over turns, automatic turn signals and minimap zoom."
+summary = "Better GPS routes (quickest, several stops, round the police), arrows on the road and over turns, a voice that calls the turns, automatic turn signals, and a minimap you can move and zoom."
 license = "MIT"
 homepage = "https://github.com/Alexr03/x3GPS"
 source = { kind = "github", repo = "trustxix/gta6-mod-x3gps" }
@@ -624,7 +646,7 @@ files = [
 ]
 user_files = ["mods/x3gps.ini"]
 notes = [
-    "Home opens its menu.",
+    "Home opens its menu. Click the map again to add a stop to your route; click a stop to take it off.",
 ]
 keys = [{ action = "Open menu", default = "Home", config = { file = "mods/x3gps.ini", section = "x3gps", key = "open_key", format = "vk" } }]
 
@@ -753,7 +775,7 @@ keys = [
 id = "dynamic-weather-seasons"
 name = "Dynamic Weather & Seasons"
 author = "lagman (kGierek)"
-summary = "Eight seasons, falling snow, weather chances, hurricanes, longer rain, day and night length, with an in-game menu in 16 languages."
+summary = "Eight seasons, falling snow, weather chances, hurricanes, longer rain, day and night length, with a menu in the game in many languages."
 license = "GPL-3.0-or-later"
 homepage = "https://github.com/kGierek/dynamic-weather-seasons"
 source = { kind = "github", repo = "trustxix/gta6-mod-dynamic-weather-seasons" }
@@ -766,7 +788,7 @@ detect = ["mods/DynamicWeatherSeasons.asi"]
 files = [{ from = "DynamicWeatherSeasons.asi", to = "mods/DynamicWeatherSeasons.asi" }]
 notes = [
     "Turn off Weather fix in the game first (F10 > Picture): the two don't work together.",
-    "F12 opens its menu once a save is loaded (controller: hold R1 and press D-pad left).",
+    "F12 opens its menu once a save is loaded (controller: hold R1 / RB and press D-pad right). The game goes on slowly while it is open.",
 ]
 keys = [
     { action = "Menu", default = "F12", config = { file = "mods/DynamicWeatherSeasons.ini", key = "menu_key", names = "dws", off = "off" } },
@@ -776,7 +798,7 @@ keys = [
 id = "leonida-exchange"
 name = "Leonida Exchange"
 author = "Geovannisz"
-summary = "A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe."
+summary = "A stock market app on the phone: 143 fictional assets in 16 sectors, charts and news, paid through BuckMe."
 license = "MIT"
 homepage = "https://github.com/Geovannisz/leonida-exchange"
 source = { kind = "github", repo = "trustxix/gta6-mod-leonida-exchange" }
@@ -854,6 +876,259 @@ keys = [
 
 # ---------------------------------------------------------------------------------------------------------------
 [[mod]]
+id = "glove-compartment"
+name = "Glove Compartment"
+author = "sjackp"
+summary = "Gloves in the wardrobe: 124 pairs for Jason, 111 for Lucia, hidden and story-only ones too."
+license = "See its GitHub page"
+homepage = "https://github.com/sjackp/glove-compartment"
+source = { kind = "github", repo = "trustxix/gta6-mod-glove-compartment" }
+asset = "Glove-Compartment-v*.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+detect = ["mods/Gloves.dll"]
+files = [{ from = "Gloves.dll", to = "mods/Gloves.dll" }]
+notes = [
+    "At a wardrobe: Accessories, then Gloves. Wear keeps a pair for that outfit, Remove goes back to its own.",
+    "Your choices are in mods/Gloves.ini, not in your save. If Gloves is missing from the menu, mods/Gloves.log says why.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "real-florida-cars"
+name = "Real Florida: car badges"
+author = "ZBGC"
+summary = "Real badges and lettering on the cars (840 MB)."
+license = "MIT (scripts and own artwork)"
+homepage = "https://github.com/ZBGC/Real-Florida-Overhaul"
+source = { kind = "github", repo = "trustxix/gta6-mod-real-florida" }
+asset = "Real-Florida-Overhaul-v*.zip"
+sums = "SHA256SUMS.txt"
+category = "Cars"
+requires = ["vise-textures", "vise-vfs"]
+conflicts = [
+    { with = "real-brands", reason = "its author says the two together can crash the game" },
+]
+detect = ["bin/mods/textures/real-brands/badges/cadillac_crest_emblem.dgtex"]
+files = [
+    { from = "bin/mods/stream/real-brands-cars/**", to = "bin/mods/stream/real-brands-cars" },
+    { from = "bin/mods/textures/real-brands/badges/**", to = "bin/mods/textures/real-brands/badges" },
+    { from = "bin/mods/textures/real-brands/vehicles/**", to = "bin/mods/textures/real-brands/vehicles" },
+]
+notes = [
+    "The names in the menus and on the map come with Real Florida: real names.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "double-garage-capacity"
+name = "Double Garage Capacity"
+author = "TAMAR"
+summary = "Room for a second car in 11 of the game's indoor garages, also in those you own already. A test version."
+license = "See its GitHub page"
+homepage = "https://github.com/TAMARRRRRR/Double-Garage-Capacity"
+source = { kind = "github", repo = "trustxix/gta6-mod-double-garage-capacity" }
+asset = "Double-Garage-Capacity-*.zip"
+sums = "SHA256SUMS.txt"
+category = "Vehicles"
+requires = ["vise"]
+detect = ["bin/plugins/GaragesDoubles.asi"]
+files = [{ from = "plugins/GaragesDoubles.asi", to = "bin/plugins/GaragesDoubles.asi" }]
+notes = [
+    "It changes garages you own, and an autosave keeps that: back up your saves first.",
+    "Before you turn it off: take the second car out of every garage, then save.",
+    "After loading, wait about 20 seconds before you open a menu. If a car is missing, quit without saving.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "no-rubberbanding"
+name = "No Rubberbanding"
+author = "Hotline"
+summary = "Fair races: no extra power for the cars behind you, hardly any waiting by those ahead, each held to its own top speed."
+license = "MIT"
+homepage = "https://github.com/H0TL1N3-hub/no-rubberbanding"
+source = { kind = "github", repo = "trustxix/gta6-mod-no-rubberbanding" }
+asset = "NoRubberbanding-*.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+requires = ["vise"]
+detect = ["bin/plugins/NoRubberbanding.asi"]
+files = [
+    { from = "plugins/NoRubberbanding.asi", to = "bin/plugins/NoRubberbanding.asi" },
+    { from = "plugins/NoRubberbanding.ini", to = "bin/plugins/NoRubberbanding.ini" },
+]
+user_files = ["bin/plugins/NoRubberbanding.ini"]
+notes = [
+    "Its settings are in the pause menu under MODS: how much extra power and how much waiting is left.",
+    "In about one race of five one rival can still pull far ahead, its author says.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "parkour"
+name = "Parkour"
+author = "seenoo"
+summary = "Flips, wall steps, wall kicks, long jumps, a roll when you land, and climbing walls and balconies, all on the jump button."
+license = "MIT"
+homepage = "https://github.com/seenoo010/gta6-parkour"
+source = { kind = "github", repo = "trustxix/gta6-mod-parkour" }
+asset = "Parkour-*.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+requires = ["vise-luau"]
+detect = ["bin/scripts/parkour.luau"]
+files = [{ from = "scripts/parkour.luau", to = "bin/scripts/parkour.luau" }]
+notes = [
+    "Flip: hold Alt (controller: RT / R2) and press jump, with empty hands. Climb: hold jump near an edge.",
+    "Every move has a switch in the VISE menu, when VISE Menu is installed: Extensions & Custom Menus > Parkour.",
+    "Turn it off when a mission needs a normal jump or climb.",
+]
+keys = [{ action = "Mod on / off", default = "Ctrl+Shift+J" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "rsc-rework"
+name = "Relative Speed Crumple Rework"
+author = "Kainey"
+summary = "The faster you crash, the more your car crumples; wheels bend and break off, damaged engines wear out. A beta."
+license = "MIT"
+homepage = "https://github.com/Kainey/GTA6-Mods"
+source = { kind = "github", repo = "trustxix/gta6-mod-rsc-rework", prerelease = true }
+asset = "RelativeSpeedCrumpleRework*.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+category = "Vehicles"
+requires = ["vise"]
+detect = ["bin/plugins/RelativeSpeedCrumpleRework.asi"]
+files = [{ from = "RelativeSpeedCrumpleRework.asi", to = "bin/plugins/RelativeSpeedCrumpleRework.asi" }]
+notes = [
+    "People in other cars can die in crashes above 60 km/h. That and the rest is set in bin/plugins/RelativeSpeedCrumpleRework.ini, which the mod writes at its first start; restart the game after a change.",
+    "Mission cars and races are left alone unless you switch them on there.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "viewpoint"
+name = "VIewpoint"
+author = "zWorksVI"
+summary = "A first-person camera on foot and in vehicles, with settings for every weapon and for aiming down the sights."
+license = "GPL-3.0"
+homepage = "https://github.com/zWorksVI/VIewpoint"
+source = { kind = "github", repo = "trustxix/gta6-mod-viewpoint" }
+asset = "VIewpoint*.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+requires = ["vicehook"]
+detect = ["mods/Viewpoint.asi"]
+files = [
+    { from = "Viewpoint.asi", to = "mods/Viewpoint.asi" },
+    { from = "Viewpoint.png", to = "mods/Viewpoint.png" },
+]
+notes = [
+    "F5 turns first person on and off, F6 opens its menu. This build uses both keys too (F5 walking controls, F6 mouse): move VIewpoint's under Conflicts or on the Keybinds page.",
+    "Don't use this build's own first-person view (F7) together with it: its author says the game can crash.",
+]
+keys = [
+    { action = "First person on / off", default = "F5", config = { file = "mods/Viewpoint.ini", section = "Controls", key = "ViewKey", format = "vk" } },
+    { action = "Menu", default = "F6", config = { file = "mods/Viewpoint.ini", section = "Controls", key = "MenuKey", format = "vk" } },
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "animations"
+name = "Animations"
+author = "CluckinDev"
+summary = "Sit, lie down, dance or work out anywhere, picked from a list in the game's own style."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/CluckinDev/animations-gta6"
+source = { kind = "github", repo = "trustxix/gta6-mod-animations" }
+asset = "animations-*-vise-scripts.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+requires = ["vise-luau"]
+detect = ["bin/scripts/animations.luau"]
+files = [
+    { from = "scripts/animations.luau", to = "bin/scripts/animations.luau" },
+    { from = "scripts/lib/**", to = "bin/scripts/lib" },
+]
+user_files = ["bin/scripts/lib/animations_keys.luau"]
+notes = [
+    "On foot: hold Ctrl and press Left (controller: hold B / Circle and press D-pad left). Move to stop.",
+    "The keys can be changed in bin/scripts/lib/animations_keys.luau; restart the game after that.",
+    "Its author has not tried it on Windows yet.",
+]
+keys = [{ action = "Open the list", default = "Ctrl+Left" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "waink-it-2"
+name = "WAiNK IT 2.0"
+author = "CluckinDev (built on Patchbay by abyssalcurse)"
+summary = "More to hack with the game's WAiNK scanner: car alarms and dashcams, electric cars by remote, security cameras, cash machines."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/CluckinDev/waink-it-2.0-gta6"
+source = { kind = "github", repo = "trustxix/gta6-mod-waink-it-2" }
+asset = "waink-it-2.0-*-vise-scripts.zip"
+sums = "SHA256SUMS.txt"
+category = "Gameplay"
+requires = ["vise-luau"]
+detect = ["bin/scripts/waink_it_2.luau"]
+files = [
+    { from = "scripts/waink_it_2.luau", to = "bin/scripts/waink_it_2.luau" },
+    { from = "scripts/lib/**", to = "bin/scripts/lib" },
+    { from = "scripts/patchbay_sounds/**", to = "bin/scripts/patchbay_sounds" },
+]
+notes = [
+    "Hold the phone key (Up arrow or middle mouse; D-pad up) to open WAiNK, then hold Q (RB / R1) on a car, a camera or a cash machine: what you can do with it joins the list. Pick with the key shown, or 1, 2, 3.",
+    "Keyboard in a camera: I J K L look around, W S zoom, Backspace leaves. Keyboard and mouse are our addition and new.",
+    "After Access camera or Access dashcam press Backspace (B / Circle) to put WAiNK away, or wait about 4 seconds for the picture.",
+    "Don't use it together with Patchbay. Its author has not tried it on Windows yet.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "nofilter"
+name = "No Filter"
+author = "keiranross"
+summary = "Takes the game's dark screen edges and its yellow-green tint off; film grain, lens effects and heat haze if you want."
+license = "GPL-3.0"
+homepage = "https://github.com/keiranross/nofilter"
+source = { kind = "github", repo = "trustxix/gta6-mod-nofilter" }
+asset = "nofilter.luau"
+sums = "SHA256SUMS.txt"
+category = "Graphics"
+requires = ["vise-luau"]
+detect = ["bin/scripts/nofilter.luau"]
+files = [{ from = "nofilter.luau", to = "bin/scripts/nofilter.luau" }]
+notes = [
+    "U shows the game's own picture to compare, and U again yours.",
+    "What it takes off is set at the top of bin/scripts/nofilter.luau; a change counts as soon as the file is saved.",
+]
+keys = [{ action = "Compare with the game's own picture", default = "U" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "valoria-loader"
+name = "Valoria car loader"
+author = "VODKA-CarPacks, Valoria Mods"
+summary = "Loads the cars and engine sounds that need it."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/Biscuitfr/gta6-real-vehicles-pack-valoria"
+source = { kind = "github", repo = "trustxix/gta6-mod-valoria-vehicles" }
+asset = "Valoria-Real-Vehicles-v*.zip"
+sums = "SHA256SUMS.txt"
+strip = 1
+dependency = true
+category = "Loader"
+detect = ["mods/VODKA-CarPacks.dll"]
+files = [{ from = "loader/VODKA-CarPacks.dll", to = "mods/VODKA-CarPacks.dll" }]
+notes = [
+    "Installed with the mods that need it. What it did: mods/VODKA-CarPacks.log.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
 id = "no-quick-swap"
 name = "No Quick Swap"
 author = "unknown (gta6-mods.fr)"
@@ -897,6 +1172,7 @@ homepage = "https://gta6-mods.fr/en/real-brands/"
 source = { kind = "local" }
 asset = "RealBrands_BySFXenzo_*.zip"
 category = "Interface"
+features = ["real-names"]
 detect = ["mods/RealBrands_BySFXenzo.asi"]
 files = [{ from = "mods/RealBrands_BySFXenzo.asi", to = "mods/RealBrands_BySFXenzo.asi" }]
 notes = [
@@ -975,10 +1251,61 @@ notes = [
     "Hold Z in a car, or on foot with headphones. Station logos are not included; the mod's own tools make them from your game.",
 ]
 keys = [{ action = "Open the wheel (hold)", default = "Z" }]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "real-gun-names"
+name = "Real Gun Names"
+author = "unknown (gta6-mods.fr)"
+summary = "55 guns with the real name, brand and description of the gun they are modelled on."
+license = "None given (personal use)"
+homepage = "https://gta6-mods.fr/"
+source = { kind = "local" }
+asset = "RealGunNames-*.zip"
+category = "Interface"
+features = ["real-names"]
+requires = ["vise-luau"]
+detect = ["bin/scripts/RealGunNames.luau"]
+files = [{ from = "RealGunNames.luau", to = "bin/scripts/RealGunNames.luau" }]
+notes = [
+    "Only the words change. The names can be edited in bin/scripts/RealGunNames.luau.",
+]
+
+# ---------------------------------------------------------------------------------------------------------------
+[[mod]]
+id = "horse-redemption"
+name = "Horse Redemption VI"
+author = "chinaburgues6665 (built on Ofhorse by keiranross)"
+summary = "Call a horse, ride it with reins, four gaits and four cameras, and let it follow you on foot; health, dirt and a wet coat."
+license = "GPL-3.0"
+homepage = "https://github.com/chinaburgues6665/HORSE-REDEMPTION-VI"
+source = { kind = "local" }
+asset = "Horse-Redemption-VI-version-*-EN.zip"
+strip = 2
+category = "Gameplay"
+requires = ["vise-luau", "vise-vfs"]
+detect = ["bin/scripts/cavalo_vi.luau"]
+files = [
+    { from = "scripts/cavalo_vi.luau", to = "bin/scripts/cavalo_vi.luau" },
+    { from = "scripts/lib/cavalo_vi/**", to = "bin/scripts/lib/cavalo_vi" },
+    { from = "scripts/lib/cavalo_vi_saude/**", to = "bin/scripts/lib/cavalo_vi_saude" },
+    { from = "scripts/lib/cavalo_vi_pelo/**", to = "bin/scripts/lib/cavalo_vi_pelo" },
+    { from = "mods/stream/addon/**", to = "bin/mods/stream/addon" },
+]
+notes = [
+    "H calls the horse, J makes it follow or wait, F gets you on and off. Shift goes faster, Ctrl brakes, O changes the camera.",
+    "Keys, speeds and cameras: bin/scripts/lib/cavalo_vi/HorseConfiguration.luau. An update of the mod replaces that file and keeps a copy.",
+    "Don't use it together with Ofhorse.",
+]
+keys = [
+    { action = "Call the horse", default = "H" },
+    { action = "Follow / wait", default = "J" },
+    { action = "Change the camera (riding)", default = "O" },
+]
 # trustxix-custom signature 1
 # repo: trustxix/larp-community
 # for: mod list
 # file: catalog.toml
-# sha256: c8db5d5ef743fd709af4bd304b517bfe63501af4e7b77161d2d5cebc17fbd885
+# sha256: e074b090d5ffb91c04f6b6d96a9e5ace032ef4780158ad3779583f14579fbb38
 # key: 59727c4c71ae5a0d
-# signature: 00e9acf5727692658a8f96deda7cf4ae3d8c9a19f3d0e43f1b6cb90f33632aa6ccf34be7f96ee04a1c1cffb21cfd4e817ae3012cc43af27199e9836d43c31a00
+# signature: 1bbafc2f3820bbb62553ac7bdb20532207100ef00af50ea83ed5365f183759c8df8711ee57753396c15e3ac35b63c6dc9c201025b3cbf5006768951fc736440e

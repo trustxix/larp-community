@@ -9,7 +9,7 @@ runs the Xbox version of the game on a PC), keeps it up to date, and adds the mo
 
 **[Download trustxix-custom.exe](../../releases/latest)** (on that page, under *Assets*)
 
-This page describes version 0.9.1 of the program. It is a test version for now:
+This page describes version 0.9.4 of the program. It is a test version for now:
 [get it here](../../releases/tag/v1.3.1.27), or turn on test versions in the one you have (**Experimental updates** in
 0.8). In the regular download (0.8.0) some buttons have other names.
 
@@ -70,16 +70,37 @@ asks before it turns the first one off.
 | [Heavy Weight](https://github.com/sweetbellly/heavy-weight-kerosene) | sweetbellly | Ten more body weight stages for Lucia and Jason, a body editor, belly physics. A Kerosene addon. |  |
 | [IMZ Map Editor](https://github.com/TheImZguy/IMZMapEditor) | TheImZguy | Map editor: place props, vehicles and peds from a free camera; maps saved and auto-loaded. | `F1` Open the editor |
 | [Sprint Indoors & Hotel Fast Travel](https://gitlab.com/Derksniff/gta6-sprint-indoors-hotel-fast-travel) | Derksniff | Run and sprint inside interiors and shops; fast travel between a hotel lobby and your room. | `Ctrl+F` Settings menu |
-| [x3GPS](https://github.com/Alexr03/x3GPS) | Alexr03 | Better GPS routes (shortest or quickest, one-way streets, best side of the pin), arrows on the road and over turns, automatic turn signals and minimap zoom. | `Home` Open menu |
+| [x3GPS](https://github.com/Alexr03/x3GPS) | Alexr03 | Better GPS routes (quickest, several stops, round the police), arrows on the road and over turns, a voice that calls the turns, automatic turn signals, and a minimap you can move and zoom. | `Home` Open menu |
 | [Open All Interiors](https://github.com/AvixWinner/open-all-interiors) | AvixWinner | Break into locked doors (kick, shoot or pick the lock), visit 733 places the story keeps closed, use your weapons indoors, teleport to interiors by name. | `Ctrl+Shift+O` Open everything on / off |
 | [Palmshift](https://github.com/Piixell/Palmshift) | Piixell | A vehicle marketplace on the iFruit phone: 155 cars and 9 motorcycles with photos, bought with in-game money into your own garage, and sold again. |  |
 | [Chaos VI](https://github.com/Ghostdudes/Chaos-VI) | Ghostdudes | Chaos Mod: a random effect every few seconds, with Twitch and TikTok voting and Lua effect packs. | `Ctrl+L` Chaos Mode on / off |
 | [Agii's Euphoria](https://github.com/Agnaren/agiis-euphoria) | Agnar | People stagger, grab wounds, crawl, beg and pass out when hit, punched, run over or after a fall; full in-game menu. | `F1` Menu |
-| [Dynamic Weather & Seasons](https://github.com/kGierek/dynamic-weather-seasons) | lagman (kGierek) | Eight seasons, falling snow, weather chances, hurricanes, longer rain, day and night length, with an in-game menu in 16 languages. | `F12` Menu |
-| [Leonida Exchange](https://github.com/Geovannisz/leonida-exchange) | Geovannisz | A stock market app on the phone: 106 fictional assets in 16 sectors, charts and news, paid through BuckMe. |  |
+| [Dynamic Weather & Seasons](https://github.com/kGierek/dynamic-weather-seasons) | lagman (kGierek) | Eight seasons, falling snow, weather chances, hurricanes, longer rain, day and night length, with a menu in the game in many languages. | `F12` Menu |
+| [Leonida Exchange](https://github.com/Geovannisz/leonida-exchange) | Geovannisz | A stock market app on the phone: 143 fictional assets in 16 sectors, charts and news, paid through BuckMe. |  |
 | [The Contractor](https://github.com/ZazaTsar/the-contractor) | ZazaTsar | Hit contracts from a phone app: stealth kills, disguises, kidnappings, long shots, mansions; pays into BuckMe. | `H` Whistle (on a contract) |
 | [Modmee Character Editor](https://github.com/Modmee/modmee-character-editor) | Modmee | In-game character editor: body sliders, wardrobe, tattoos, story bodies and saved characters. | `F5` Editor |
 | [VINet](https://github.com/Kassiter/VINet) | Kassiter | Runs mods written in C#. Does nothing by itself: install it when a mod asks for it. | `Insert` Load the C# mods again |
+| [Glove Compartment](https://github.com/sjackp/glove-compartment) | sjackp | Gloves in the wardrobe: 124 pairs for Jason, 111 for Lucia, hidden and story-only ones too. |  |
+| [Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul) | ZBGC | The real Miami and South Florida: place names, road signs, stores, gas stations, billboards, trains, police cars, plates and clothes (2.3 GB). |  |
+| [Real Florida: signs from far away](https://github.com/ZBGC/Real-Florida-Overhaul) | ZBGC | The real signs on the buildings also from a distance (1.4 GB). |  |
+| [Real Florida: car badges](https://github.com/ZBGC/Real-Florida-Overhaul) | ZBGC | Real badges and lettering on the cars (840 MB). |  |
+| [Real Florida: real names](https://github.com/ZBGC/Real-Florida-Overhaul) | ZBGC | Cars, guns, shops and clothes under their real names. |  |
+| [Real Florida: iPhone and apps](https://github.com/ZBGC/Real-Florida-Overhaul) | ZBGC | The phone as an iPhone, with real apps and wallpapers. |  |
+| [Peugeot 205 Turbo 16 Evo 2](https://github.com/Parricidium/s21carloader) | Parricidium (s21) | A new car, beside the ones of the game: Peugeot 205 Turbo 16 Evo 2. |  |
+| [Lancia Delta S4](https://github.com/Parricidium/s21carloader) | Parricidium (s21) | A new car, beside the ones of the game: Lancia Delta S4. |  |
+| [Volkswagen Golf GTI 1983](https://github.com/Parricidium/s21carloader) | Parricidium (s21) | A new car, beside the ones of the game: Volkswagen Golf GTI 1983. |  |
+| [Real Vehicles Pack (157 cars)](https://github.com/Politohh/gta6-real-vehicles-pack) | Politohh | 157 cars and motorcycles of the game replaced by real ones (3.7 GB). Unfinished, as its author says: expect faults. |  |
+| [Double Garage Capacity](https://github.com/TAMARRRRRR/Double-Garage-Capacity) | TAMAR | Room for a second car in 11 of the game's indoor garages, also in those you own already. A test version. |  |
+| [No Rubberbanding](https://github.com/H0TL1N3-hub/no-rubberbanding) | Hotline | Fair races: no extra power for the cars behind you, hardly any waiting by those ahead, each held to its own top speed. |  |
+| [Parkour](https://github.com/seenoo010/gta6-parkour) | seenoo | Flips, wall steps, wall kicks, long jumps, a roll when you land, and climbing walls and balconies, all on the jump button. | `Ctrl+Shift+J` Mod on / off |
+| [Relative Speed Crumple Rework](https://github.com/Kainey/GTA6-Mods) | Kainey | The faster you crash, the more your car crumples; wheels bend and break off, damaged engines wear out. A beta. |  |
+| [Total Traffic Controller](https://github.com/opticaljasper-svg/FLIBZYS-GTA-mods) | FLIBZY | Sliders for the traffic: how busy the roads are, how much of each kind of vehicle, and 39 vehicles the game never puts in traffic. | `Home` Open menu |
+| [VIewpoint](https://github.com/zWorksVI/VIewpoint) | zWorksVI | A first-person camera on foot and in vehicles, with settings for every weapon and for aiming down the sights. | `F5` First person on / off |
+| [Animations](https://github.com/CluckinDev/animations-gta6) | CluckinDev | Sit, lie down, dance or work out anywhere, picked from a list in the game's own style. | `Ctrl+Left` Open the list |
+| [WAiNK IT 2.0](https://github.com/CluckinDev/waink-it-2.0-gta6) | CluckinDev (built on Patchbay by abyssalcurse) | More to hack with the game's WAiNK scanner: car alarms and dashcams, electric cars by remote, security cameras, cash machines. |  |
+| [No Filter](https://github.com/keiranross/nofilter) | keiranross | Takes the game's dark screen edges and its yellow-green tint off; film grain, lens effects and heat haze if you want. | `U` Compare with the game's own picture |
+| [Valoria Real Vehicles (8 cars)](https://github.com/Biscuitfr/gta6-real-vehicles-pack-valoria) | BSC, Valoria Mods | Eight cars of the game as real ones: BMW M4, Audi RS7, Mustang 1965, Toyota AE86, Volvo S90, Porsche 930 and GT3 RS, Corvette C2. |  |
+| [Valoria engine sounds](https://github.com/Biscuitfr/gta6-real-vehicles-pack-valoria) | BSC, Valoria Mods | Recorded engines for three cars: Audi V8 (Animus), Volvo (V-STR) and Porsche GT3 RS (Comet S2). With or without the Valoria cars. |  |
 
 These have no download the program can use. If you have the zip of one, put it in a folder, choose that folder
 under **Your own mods**, and the mod appears in the list:
@@ -92,6 +113,8 @@ under **Your own mods**, and the mod appears in the list:
 | GunEcho | unknown (no public source) | Realistic gunshots: extra crack and boom, echoes off nearby walls, reverb tails, bullet whizz and ricochets. |  |
 | GoreVI + Brutal Fistfights VI | unknown (no public source) | Dismemberment, blood pools, kill slow motion and kept corpses, with brutal fist fights (hit-stop, injuries, knockouts). | `F11` Emergency stop |
 | Radio Wheel | unknown (no public source) | A GTA V-style radio wheel: hold a key, point at a station, let go; podcasts on an On Demand page. | `Z` Open the wheel (hold) |
+| [Real Gun Names](https://gta6-mods.fr/) | unknown (gta6-mods.fr) | 55 guns with the real name, brand and description of the gun they are modelled on. |  |
+| [Horse Redemption VI](https://github.com/chinaburgues6665/HORSE-REDEMPTION-VI) | chinaburgues6665 (built on Ofhorse by keiranross) | Call a horse, ride it with reins, four gaits and four cameras, and let it follow you on foot; health, dirt and a wet coat. | `H` Call the horse |
 <!-- mods:end -->
 
 The mods belong to their authors. If a mod itself misbehaves, tell its author (the link in the table). Not every
