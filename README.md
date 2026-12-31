@@ -91,7 +91,7 @@ asks before it turns the first one off.
 | [Volkswagen Golf GTI 1983](https://github.com/Parricidium/s21carloader) | Parricidium (s21) | A new car, beside the ones of the game: Volkswagen Golf GTI 1983. |  |
 | [Real Vehicles Pack (157 cars)](https://github.com/Politohh/gta6-real-vehicles-pack) | Politohh | 157 cars and motorcycles of the game replaced by real ones (3.7 GB). Unfinished, as its author says: expect faults. |  |
 | [Double Garage Capacity](https://github.com/TAMARRRRRR/Double-Garage-Capacity) | TAMAR | Room for a second car in 11 of the game's indoor garages, also in those you own already. A test version. |  |
-| [No Rubberbanding](https://github.com/H0TL1N3-hub/no-rubberbanding) | Hotline | Fair races: no extra power for the cars behind you, hardly any waiting by those ahead, each held to its own top speed. |  |
+| [No Rubberbanding](https://github.com/H0TL1N3-hub/no-rubberbanding) | Hotline | Fair races: no extra power for the cars behind you, hardly any waiting by those ahead, each held to its own top speed. | `PageDown` Settings |
 | [Parkour](https://github.com/seenoo010/gta6-parkour) | seenoo | Flips, wall steps, wall kicks, long jumps, a roll when you land, and climbing walls and balconies, all on the jump button. | `Ctrl+Shift+J` Mod on / off |
 | [Relative Speed Crumple Rework](https://github.com/Kainey/GTA6-Mods) | Kainey | The faster you crash, the more your car crumples; wheels bend and break off, damaged engines wear out. A beta. |  |
 | [Total Traffic Controller](https://github.com/opticaljasper-svg/FLIBZYS-GTA-mods) | FLIBZY | Sliders for the traffic: how busy the roads are, how much of each kind of vehicle, and 39 vehicles the game never puts in traffic. | `Home` Open menu |

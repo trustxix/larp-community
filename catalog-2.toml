@@ -3,7 +3,7 @@
 # The fields are described in the manager's src/catalog.rs, the reasons behind the entries in its docs/CATALOG.md.
 
 schema = 2
-revision = 29
+revision = 30
 manager_version = "0.8.0"
 manager_version_experimental = "0.9.4"
 
@@ -116,6 +116,10 @@ vise = [
     "RIGHT", "NUMPAD0", "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8",
     "NUMPAD9", "MULTIPLY", "ADD", "SUBTRACT", "DECIMAL", "DIVIDE", "SEMICOLON", "EQUALS", "COMMA", "MINUS", "PERIOD",
     "SLASH", "GRAVE", "LBRACKET", "BACKSLASH", "RBRACKET", "APOSTROPHE",
+]
+no-rubberbanding = [
+    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "PageUp", "PageDown", "Home", "End", "Insert",
+    "Delete", "Pause", "ScrollLock",
 ]
 sprint-indoors = [
     "NUMPAD0", "NUMPAD1", "NUMPAD2", "NUMPAD3", "NUMPAD4", "NUMPAD5", "NUMPAD6", "NUMPAD7", "NUMPAD8", "NUMPAD9",
@@ -390,7 +394,10 @@ redistributable = true
 category = "Loader"
 requires = ["vise"]
 detect = ["bin/plugins/vise-vfs.asi"]
-files = [{ from = "plugins/vise-vfs.asi", to = "bin/plugins/vise-vfs.asi" }]
+files = [
+    { from = "plugins/vise-vfs.asi", to = "bin/plugins/vise-vfs.asi" },
+    { from = "plugins/vise_table_merge.dll", to = "bin/plugins/vise_table_merge.dll" },
+]
 
 # ---------------------------------------------------------------------------------------------------------------
 [[mod]]
@@ -1301,9 +1308,10 @@ files = [
 ]
 user_files = ["bin/plugins/NoRubberbanding.ini"]
 notes = [
-    "Its settings are in the pause menu under MODS: how much extra power and how much waiting is left.",
-    "In about one race of five one rival can still pull far ahead, its author says.",
+    "Its settings: how much extra power and how much waiting is left. Page Down opens them; they are in the pause menu under MODS, too.",
+    "Two rivals can still run away together sometimes, its author says.",
 ]
+keys = [{ action = "Settings", default = "PageDown", config = { file = "bin/plugins/NoRubberbanding.ini", section = "page", key = "open_key", names = "no-rubberbanding", off = "0" } }]
 
 # ---------------------------------------------------------------------------------------------------------------
 [[mod]]
@@ -1759,6 +1767,6 @@ keys = [
 # repo: trustxix/larp-community
 # for: mod list
 # file: catalog-2.toml
-# sha256: 1df01e7eba751e068eefb87e441f4873045ae55202362091122038bfac2a3ff1
+# sha256: fd693f7e815fcc2fd2da3c42d846a9eb56ebfe61f933b3c858daf7a65b7b0d7b
 # key: 59727c4c71ae5a0d
-# signature: 4e40960b03998b7bcbb5270ec2b67500cdb8cc0ed583588d1a17e76a499215e775c74fa6ebf809574c3f9582c629dcebc4e47a8a27da8e940087d3b2ffbfe20d
+# signature: f3fb755c3996b08d5bed9ff536547b2be471bf4270c695bb6d6c1d7da9238a48896822213bd5749bd16ef0cb4120ea40383372adff8d9ff9ab9517c2b5071d08
